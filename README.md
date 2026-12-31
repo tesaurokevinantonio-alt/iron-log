@@ -1,28 +1,35 @@
-# IRON LOG — PWA starter
+# TESAURON
 
-Prima versione utilizzabile di un diario di allenamento in italiano, con tema scuro.
+**BUILD YOUR LEGACY.**
 
-## Funzioni presenti
-- Registrazione di allenamenti ed esercizi.
-- Serie individuali con carico, ripetizioni e spunta di completamento.
-- Calcolo del volume sulle serie completate.
-- Storico allenamenti e record di carico per esercizio.
-- Schede nominabili (la gestione avanzata dei modelli è da completare).
-- Misurazioni corporee: peso, BF%, petto, vita, braccio, coscia e note.
-- Unità kg/lb, timer manuale, esportazione e importazione backup JSON.
-- PWA installabile e cache offline dopo il primo caricamento.
+Diario di allenamento in italiano. Interfaccia nera, dettagli verde lime e monogramma T.
+Web app statica installabile (PWA): non richiede un server applicativo, dipendenze esterne o compilazione.
 
-## Limiti noti della versione 0.1
-- I dati vengono salvati in localStorage sul dispositivo/browser. Non c'è ancora sincronizzazione iCloud o cloud multi-dispositivo.
-- Le schede sono solo una struttura iniziale: editor completo per assegnare esercizi ai modelli da implementare.
-- Il timer è manuale e non parte automaticamente.
-- Per uso reale, pubblicare su un hosting HTTPS. Safari iOS: aprire il sito, Condividi → Aggiungi alla schermata Home.
+## Aggiornare da IRON LOG su GitHub Pages
 
-## Avvio locale
-Servire la cartella con un server HTTP locale; per PWA e service worker è necessario HTTPS (eccetto localhost). Non aprire semplicemente index.html come file.
+1. Prima di aggiornare, completa la sessione in corso. Apri **Altro → Esporta backup** nella versione che contiene i tuoi dati. Conserva il JSON in privato: non caricarlo su GitHub.
+2. Estrai lo ZIP. Sostituisci i sette file nella stessa cartella già pubblicata, sullo stesso ramo. Non caricare lo ZIP o una sottocartella aggiuntiva. Non rinominare i file, il repository o il sito.
+3. Salva i sette file in un solo commit. Quando la pubblicazione è terminata, riapri il solito indirizzo con la rete attiva. Chiudi e riapri l'app se compare ancora la vecchia grafica.
+4. Controlla storico, record, schede, misure e impostazioni prima di eliminare qualsiasi copia. Se mancano dati, verifica prima di essere nel browser o nell'app installata in cui li avevi salvati. Non cancellare i dati del sito.
+5. Se serve, usa **Altro → Ripristina backup JSON**. La conferma sostituisce i dati locali, senza unirli. Sono supportati anche i backup JSON esportati dalla versione originale.
 
-## Prossimi passi
-1. Completare editor schede e libreria esercizi.
-2. Aggiungere grafici storici e confronto per esercizio.
-3. Implementare backend sicuro e sincronizzazione cloud autenticata.
-4. Testare su Safari iOS e aggiungere gestione migrazioni/backup.
+La chiave locale `iron-log-v1` e la struttura del JSON sono invariate. Non c'è migrazione distruttiva.
+La disponibilità automatica dello storico richiede la stessa origine (protocollo, dominio e porta) e lo stesso spazio dati del browser o dell'app installata.
+Le copie installate possono conservare temporaneamente nome e icona precedenti: prima di rimuoverle, verifica di avere un backup leggibile.
+
+## Funzioni e limiti
+
+- Allenamenti, esercizi, serie, carichi, ripetizioni, volume, storico e record per esercizio.
+- Schede con nome e avvio. Come nella versione originale, manca l'editor completo dei modelli.
+- Misure corporee e note, preferenze kg/lb, timer manuale. Come prima, la scelta kg/lb cambia l'etichetta senza convertire i carichi già salvati.
+- I dati restano nel browser (localStorage), senza account o sincronizzazione cloud. Le sessioni non terminate restano solo in memoria.
+- Cache offline della schermata iniziale e delle risorse dopo l'attivazione del service worker. Per il primo avvio e gli aggiornamenti occorre la rete.
+
+## Prova locale e installazione
+
+Dalla cartella estratta avvia `python3 -m http.server 8000`, poi visita `http://localhost:8000/`.
+Per la pubblicazione usa HTTPS. Non aprire la pagina come file locale.
+Su iPhone apri il sito in Safari e usa **Condividi → Aggiungi alla schermata Home**.
+L'icona SVG ha versioni PNG integrate in HTML e manifest per mantenere sette file.
+
+Per aggiornamenti successivi incrementa la versione della cache in `sw.js` prima di pubblicare le risorse modificate.

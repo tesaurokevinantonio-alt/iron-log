@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#090b0f"/><path d="M112 140h288v48H112zm0 92h180v48H112zm0 92h288v48H112z" fill="#b9f36a"/><text x="300" y="280" fill="#f4f6f8" font-family="Arial" font-size="94" font-weight="900">IL</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="name">
+  <title id="name">TESAURON</title>
+  <rect width="512" height="512" fill="#090b0f"/>
+  <path fill="#b9f36a" d="M126 136H422L382 206H301L235 390H154L220 206H86Z"/>
+</svg>
