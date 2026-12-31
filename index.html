@@ -4,180 +4,217 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="#090b0f">
-    <meta name="description" content="TESAURON — BUILD YOUR LEGACY. Diario di allenamento e progressi.">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <meta name="description" content="Registra serie, carichi e ripetizioni con TESAURON. Usa il timer di recupero, consulta i tuoi record e segui le misure corporee anche offline.">
+    <meta name="application-name" content="TESAURON">
+    <meta name="robots" content="index,follow">
+    <!-- SEARCH CONSOLE: incolla qui il tag HTML di verifica fornito da Google. -->
+    <link rel="canonical" href="./">
+    <link rel="alternate" hreflang="it" href="./?lang=it">
+    <link rel="alternate" hreflang="en" href="./?lang=en">
+    <link rel="alternate" hreflang="de" href="./?lang=de">
+    <link rel="alternate" hreflang="x-default" href="./">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TESAURON">
+    <meta property="og:url" content="./">
+    <meta property="og:title" content="TESAURON – Diario di allenamento e progressi in palestra">
+    <meta property="og:description" content="Registra serie, carichi e ripetizioni con TESAURON. Usa il timer di recupero, consulta i tuoi record e segui le misure corporee anche offline.">
+    <script type="application/ld+json" id="appInfo">
+    {"@context": "https://schema.org", "@type": "WebApplication", "name": "TESAURON", "slogan": "BUILD YOUR LEGACY.", "softwareVersion": "1.1", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": ["it", "en", "de"], "description": "Registra serie, carichi e ripetizioni con TESAURON. Usa il timer di recupero, consulta i tuoi record e segui le misure corporee anche offline."}
+    </script>
+    <link rel="manifest" href="manifest.webmanifest?v=1.1.0">
+    <link rel="stylesheet" href="styles.css?v=1.1.0">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg?v=1.1.0">
     <meta name="apple-mobile-web-app-title" content="TESAURON">
     <meta name="mobile-web-app-capable" content="yes">
-    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAB4FBMVEW582oKDRATGBSq32IhKhu48moLDhAJCw8sOiFPaDNOZjN/p0yz62e17WhOZTKAqEyZyFkSFROo3GExPyQgKRsMDxG48WkdJhmVw1cKDA9nh0AjLBw4SSdlhT+17mgkLR08Tyqx6Waw6Ga272gQFRKczFsmMh6f0l0UGRUQFBJXcjdqi0JAVCuy6WdTbTaErU8PExIoNR8mMB6g011sjkMOEhKHsFASFhO38GmJtFFVbzcrOCARFRNBVSyIs1EqNyBylUVbdzmi1V5ylEVEWC0rOSEVGxWQvlSNuVNceDqk1l9FWi6MuFMtPCJ1mkd5nkgtOyKp3mFLYjAXHRam2WBhfzyp3WFKYTBHXC8wPiORvlUzQiR6oElGWy8cJBgvPSOr4GJ2m0gYHxdgfTyn22EzQSQXHheTwVZffDym2mFIXjAaIhiSwFZ7okpkhD6s4mN4nUkZIRhhfz17oUpkgz53nEkZIBg3RyYfKBqu5GSXxViv52WWxFg4SCdniECv5mWFrk46Syg5Siidz1tqikGaylo7TimczltpiUFSazWDq05sjUINEREhKhyczVuGr09RajVvkUM6TClYczee0VwNEBGy6mdUbjZukEMUGhVeezuPvFUeKBpQaTS07Gc2RibYf4zUAAAACXBIWXMAAAsTAAALEwEAmpwYAAADYUlEQVR4nN3aabtWYxyG8Ws3OGlU2XuXod2oJBJFQsqsDJkbTJmHQqEUEpnnSFKGr9on6G89ulv7upzvn2P9XtzPdaxjrSUCE4GJwERgIjARmAhMBCYCE4GJwERgIjARmAhMBCYCE4GJwERgIjARmAhMBCYCE4GJwERgIjARmAhMBCYCE4GJwERgIjARmAhMBCYCE4GJwERgIjARmPi/o8cu7KflDdGXTFMvTZzQED21H7Om0A49Z3I/5osvaIcemtuPWZfTDj2jJ/NM2qFnze7HPP2yhugr+jHrUtqhbeZuELTN3A2A9pm77mijueuONpq7zminueuMdpq7rmirueuKtpq7jmivueuGNpu7bmizueuEdpu7Tmi3ueuCtpu7Lmi7ueuA9pu7Duh/LhqoZYVrafXDKxm3x2J//F2g17e7TlP0X4V58V5T9OkCfSOe6D+rf+0bpuhThXnhLFP00gL9MJ7ouwuzfjFFX12YJw57oodeL9Df4Yn+tDodW/FEv1OYl+GJXrKoQL+GJ3pbYZ48CU/0TwX6XjzRr8wv0D/jif69MM9/DE/0qwX6WzzRP1Q3eHfhiX6iMH94FZ7o4wX6oTaXaI7eXph1oMkl2qOPFeaXBno60B96+JECfZjmNUEvqE7HaprXBL2nMP+IJ/rWhQV6E57oRwvzyCie6JsL9AN4ot9cV6Bn4In+tTBP+7ev1cYLfahAT8UTfX1h1ko80W8V5oNrsUTPu6NA34knemd1Ol7GE72xMG+ehyX6+7cL9Ht4om+rTsdg76z6Q88szB/hiZ5wokCvwBM9pTCPPIsn+r4CvQFP9OhIgX4KT/T9hfmam/BEf1Gg38UTfXth1gI80V8X5ud/wxI99HiBPokn+uPqdDyHJ3pXYb7hPN3gnSv6uk8K9D480Vuq0zGGJ3pVYd6NJ/qe6QX6WjzR3xTmxfvxRO8o0EfwRH9QvYR7Bk/0i4V50RI80UcL9Pt4oh8szPoMT/Sawjy7/Uu4JujhJwv053iiv6xOxy14op8uzF9hih6ddPZe4HwnAhOBicBEYCIwEZgITAQmAhOBicBEYCIwEZgITAQmAhOBicBEYCIwEZgITAQmAhOBicBEYCIwEZgITAQmAhOBicBEYCIwEZgITAQmAtN4A/5LZwD3DTO9NeJqLQAAAABJRU5ErkJggg==">
-    <title>TESAURON</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAABxVBMVEW582q38GkTGBQKDA+17mi48Wm272gJCw9zlka48mpXcjeOu1QYHxcbIxgdJhmXxVhQajRbdzm17WhZdTiHsFBVbzcSFRNBVSwVGxUUGhWp3WEcJBgXHhdIXjCSwFZkhD4xPyROZTJJYDGVwleUwlceKBp+pkyFrk4jLBwiKxxSazWy6mcNEBGQvlSMuFMZIRhOZjNTbDUMDxFMYzGczlsQFBIkLR2e0Fxqi0Ky6WdxlESErU+h1F1WcTeIsVCDrE8OEhJvkkQSFhMlLx6JtFGIs1E9UCui1V4pNiCKtlJ0mEZadTlDVy2KtVKNuVNceDpFWi4uPCItPCJ1mkeLt1NhfzxKYTAWHBaSv1Veejul2GCNulR2nEhgfjyRvlUzQiR6oEmPvVVigT2q32JffDweJxkaIhhMYjEwPySs4mNhfz2r4WMZIBg2RiYfKBpmhj9PaDOAqEw1RSZlhT+t42SWxFghKhuv5mUgKRtnh0BQaTSYx1k6Syix6Waw6Wadz1uw6Gaaylq07GcKDRCDq04NEREhKhyczVs+USqGr08nMx5vkUNYczckLh2e0VxUbjYmMh4XHRZOZzM8Tyqm2mFniEAQFRI5i8U9AAAACXBIWXMAAAsTAAALEwEAmpwYAAADY0lEQVR4nN3bh5JUVRSF4TUBfmbIWTIMUTKIiAhIMgGCCggSBYwoQRFUkqgEwYiiz+sb7Kqht6f38n+B+9WpVdVV9/QVhgnDhGHCMGGYMEwYJgwThgnDhGHCMGGYMEwYJgwThgnDhGHCMGGYMEwYJgwThgnDhGHCMGGYMEwYJgwThgnDhGHCMGGYMEwYJgwThgnDhGHCMGGY+D+j549q1999Oei+8WrXxKSTntPQ/OSfHPS9LQ3Rz5GDHmxo3rA+B937aUP0X+SgLzU0jyYHPfbFduaBT5LQB9uZtYQc9K6R7cz9y5LQS9uZtYMc9OmG5ttrktCnGqJPkoPe19B8bmcOev2GhugJ5KCXNzT/tjIHPW1mQ/R0ctCHG5oX9eWgx9xpiL5ADnpzQ/PL5KA39rcz9/yRhP6inVl7yEG/PdDOvGJcEnp1O7PmkYP+qaH5s94k9LCbF7rmpD0nFf1dZP5hOGfZDv0oPOiXKIk+H6KHaqK/j8yTZpRELwsPeikl0e+F6HdrosOXwf0zSqIvhr/5DymJnhyu4+Oa6LnhOp4piZ4VrmMKJdFTO3u53x306HbrIAv9eU+E3kZJ9IRwHQsoiX4zMo+cTUX0kfC9+yuURC8I17GWkugpLddBDrp3UoTeTUn0ULiOy5RE343MPWOoiJ62IkK/kfGIfPRb4TquZzwiH72k7TrIQD9/K0IfIr0M9PSMG6vW6Pcj84iPSC8Bvf3rCL2fkuhXw3UspyT6RLiOsVREr/wqQh+nJPpmuI51lESPar4OOkb/OLPDv351A/1luI7fKYn+OVzHLCqi+45F6DOURM8P1zGVkuhNkXlgGFfHLdGvRehVlES/E65jKyXR34br+JCS6Bci9FFKol8P1zFISfTZcB2LKYl+EKHnUhL9a7iOXyiJ/qA766Aj9I0IvYiS6G/CdUymJHpiiL5GSfTCyLyQkuhx4cXyXkqiB8N13KckelVkvkpJ9JoRnXwH2SX0unAdz1ISvToyj6ck+nF4sXyAkug/u7cOnhq9NvqG+gr/acIwYZgwTBgmDBOGCcOEYcIwYZgwTBgmDBOGCcOEYcIwYZgwTBgmDBOGCcOEYcIwYZgwTBgmDBOGCcOEYcIwYZgwTBgmDBOGCcOEYcIwYZgwTBgmDFO3AU/Tv5tGLJODffD3AAAAAElFTkSuQmCC?v=1.1.0">
+    <title>TESAURON – Diario di allenamento e progressi in palestra</title>
   </head>
   <body>
     <header class="topbar">
       <div class="identity">
-        <img src="./icon.svg" width="48" height="48" alt="">
-        <div>
+        <svg class="monogram" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path fill="currentColor" d="M116 132H424L386 202H303L244 380H160L218 202H78Z"></path></svg><div>
           <div class="brand">TESAURON</div>
           <div class="tagline">BUILD YOUR LEGACY.</div>
         </div>
       </div>
-      <button id="installBtn" class="ghost small" hidden>Installa</button>
+      <button id="installBtn" class="ghost small" hidden data-i18n="install">Installa</button>
+      <button type="button" class="lang-link" data-go="settings" data-aria="language" aria-label="Lingua"><svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12H21M12 3C6 8 6 16 12 21C18 16 18 8 12 3Z"></path></svg><span id="langCode">IT</span></button>
     </header>
     <main>
       <section id="home" class="screen active">
         <div class="hello">
           <div>
-            <p class="eyebrow">IL TUO DIARIO</p>
-            <h1>Costruisci<br>la tua <em>forza.</em></h1>
-          </div><img class="mark" src="./icon.svg" alt="">
-        </div>
+            <p class="eyebrow upper" data-i18n="journal">Il tuo diario</p>
+            <h1><span data-i18n="lead">Costruisci</span><br><span data-i18n="lead2">la tua</span><em data-i18n="accent">forza.</em></h1>
+          </div><svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><path fill="currentColor" d="M116 132H424L386 202H303L244 380H160L218 202H78Z"></path></svg></div>
         <div class="stats">
-          <article><small>ALLENAMENTI</small>
-            <strong id="workoutCount">0</strong><small>registrati</small>
+          <article><small data-i18n="workouts" class="upper">Allenamenti</small>
+            <strong id="workoutCount">0</strong><small data-i18n="logged" id="loggedLabel">registrati</small>
           </article>
-          <article><small>RECORD PERSONALI</small>
-            <strong id="prCount">0</strong><small>esercizi</small>
+          <article><small data-i18n="records" class="upper">Record personali</small>
+            <strong id="prCount">0</strong><small data-i18n="exercisesLower" id="prLabel">esercizi</small>
           </article>
         </div>
-        <button class="primary wide" data-go="train">＋ Inizia allenamento</button>
+        <button class="primary wide" data-go="train" data-i18n="newWorkout">＋ Inizia allenamento</button>
         <div class="section-head">
-          <h2>Ultime sessioni</h2>
-          <button class="text-btn" data-go="history">Vedi tutte</button>
+          <h2 data-i18n="latest">Ultime sessioni</h2>
+          <button class="text-btn" data-go="history" data-i18n="all">Vedi tutte</button>
         </div>
-        <div id="recentList" class="stack empty">Nessun allenamento registrato.
-        </div>
+        <div id="recentList" class="stack empty" data-i18n="noRecent">Nessun allenamento registrato.</div>
         <div class="section-head">
-          <h2>Accesso rapido</h2>
+          <h2 data-i18n="quick">Accesso rapido</h2>
         </div>
         <div class="quick-grid">
-          <button data-go="plans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5V21H19V5H16M8 3H16V7H8ZM9 12H15M9 16H13"/></svg>Schede</button>
-          <button data-go="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21V18H3ZM7 6V12M12 6V10M17 6V12"/></svg>Misure</button>
-          <button data-go="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18L10 11 14 15 21 6M14 6H21V13"/></svg>Progressi</button>
-          <button data-go="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5V10H8M3 10A9 9 0 1 1 4 17M12 7V12L15 14"/></svg>Storico</button>
+          <button data-go="plans"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M8 5H5V21H19V5H16M8 3H16V7H8ZM9 12H15M9 16H13"></path></svg><span data-i18n="plans">Schede</span></button>
+          <button data-go="body"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 6H21V18H3ZM7 6V12M12 6V10M17 6V12"></path></svg><span data-i18n="quickBody">Misure</span></button>
+          <button data-go="progress"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 18L10 11 14 15 21 6M14 6H21V13"></path></svg><span data-i18n="progress">Progressi</span></button>
+          <button data-go="history"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 5V10H8M3 10A9 9 0 1 1 4 17M12 7V12L15 14"></path></svg><span data-i18n="history">Storico</span></button>
         </div>
+        <details class="about">
+          <summary data-i18n="about">Come funziona TESAURON</summary>
+          <p data-i18n="aboutText">TESAURON è un diario di allenamento per la palestra. Aggiungi un esercizio, indica il carico e le ripetizioni e spunta le serie completate. Tra una serie e l’altra puoi avviare il timer di recupero.</p>
+          <p data-i18n="howProgress">Quando termini una sessione, puoi rivederla nello storico. In Progressi trovi il volume totale e il carico migliore per ogni esercizio. Puoi registrare anche le misure corporee e aggiungere note.</p>
+          <p data-i18n="howOffline">Dopo il primo caricamento online puoi usare il diario anche senza rete. I dati restano nel browser: per spostarli su un altro dispositivo, esporta un backup da Altro.</p>
+          <div class="languages" role="group" data-aria="languageLinks" aria-label="Versioni linguistiche">
+            <a href="./?lang=it" data-lang="it" lang="it" hreflang="it">Italiano</a>
+            <a href="./?lang=en" data-lang="en" lang="en" hreflang="en">English</a>
+            <a href="./?lang=de" data-lang="de" lang="de" hreflang="de">Deutsch</a>
+          </div>
+        </details>
+        <noscript><p>Attiva JavaScript per registrare i tuoi allenamenti.</p></noscript>
       </section>
       <section id="train" class="screen">
-        <p class="eyebrow">SESSIONE</p>
-        <h1>Allenamento</h1>
-        <label class="field">Nome allenamento<input id="workoutName" value="Allenamento libero" maxlength="60"></label>
+        <p class="eyebrow upper" data-i18n="session">Sessione</p>
+        <h1 data-i18n="workout">Allenamento</h1>
+        <label class="field"><span><span data-i18n="workoutName">Nome allenamento</span></span><input id="workoutName" value="Allenamento libero" maxlength="60"></label>
         <div class="row between">
-          <h2>Esercizi</h2>
-          <button id="addExercise" class="outline">＋ Aggiungi</button>
+          <h2 data-i18n="exercises">Esercizi</h2>
+          <button id="addExercise" class="outline" data-i18n="add">＋ Aggiungi</button>
         </div>
-        <div id="exerciseList" class="stack empty">Aggiungi il primo esercizio per iniziare.
-        </div>
+        <div id="exerciseList" class="stack empty" data-i18n="noExercises">Aggiungi il primo esercizio per iniziare.</div>
         <div class="finishbar">
-          <div><small>VOLUME TOTALE</small>
+          <div><small data-i18n="volume" class="upper">Volume totale</small>
             <strong id="liveVolume">0 kg</strong>
           </div>
-          <button id="finishWorkout" class="primary">Termina</button>
+          <button id="finishWorkout" class="primary" data-i18n="finish">Termina</button>
         </div>
       </section>
       <section id="history" class="screen">
-        <p class="eyebrow">ARCHIVIO</p>
-        <h1>Storico</h1>
-        <div id="historyList" class="stack empty">I tuoi allenamenti completati appariranno qui.
-        </div>
+        <p class="eyebrow upper" data-i18n="archive">Archivio</p>
+        <h1 data-i18n="history">Storico</h1>
+        <div id="historyList" class="stack empty" data-i18n="noHistory">Qui vedrai gli allenamenti completati.</div>
       </section>
       <section id="plans" class="screen">
-        <p class="eyebrow">PROGRAMMAZIONE</p>
-        <h1>Le tue schede</h1>
-        <p class="muted">Crea modelli riutilizzabili per i tuoi giorni di allenamento.</p>
-        <div class="row"><input id="planName" aria-label="Nome scheda" placeholder="Nome scheda (es. Push)" maxlength="50">
-          <button id="createPlan" class="primary">Crea</button>
+        <p class="eyebrow upper" data-i18n="schedule">Programmazione</p>
+        <h1 data-i18n="yourPlans">Le tue schede</h1>
+        <p class="muted" data-i18n="planHelp">Dai un nome alla scheda e avviala per iniziare una sessione.</p>
+        <div class="row"><input id="planName" aria-label="Nome scheda" placeholder="Nome scheda (es. Push)" maxlength="50" data-ph="planHint" data-aria="planName" autocapitalize="sentences">
+          <button id="createPlan" class="primary" data-i18n="create">Crea</button>
         </div>
-        <div id="planList" class="stack empty">Nessuna scheda salvata.
-        </div>
+        <div id="planList" class="stack empty" data-i18n="noPlans">Nessuna scheda salvata.</div>
       </section>
       <section id="progress" class="screen">
-        <p class="eyebrow">ANALISI</p>
-        <h1>Progressi</h1>
-        <div class="panel"><small>VOLUME TOTALE REGISTRATO</small>
+        <p class="eyebrow upper" data-i18n="analysis">Analisi</p>
+        <h1 data-i18n="progress">Progressi</h1>
+        <div class="panel"><small data-i18n="loggedVolume" class="upper">Volume totale registrato</small>
           <strong id="totalVolume">0 kg</strong>
-          <p class="muted">Somma di carico × ripetizioni × serie completate.</p>
+          <p class="muted" data-i18n="formula">Somma di carico × ripetizioni per ogni serie completata.</p>
         </div>
-        <h2>Carichi migliori</h2>
-        <div id="bestLifts" class="stack empty">Registra alcuni allenamenti per vedere i tuoi record.
-        </div>
+        <h2 data-i18n="topWeights">Carichi migliori</h2>
+        <div id="bestLifts" class="stack empty" data-i18n="noBest">Registra un allenamento per vedere i tuoi record.</div>
       </section>
       <section id="body" class="screen">
-        <p class="eyebrow">MONITORAGGIO</p>
-        <h1>Misure corporee</h1>
+        <p class="eyebrow upper" data-i18n="tracking">Monitoraggio</p>
+        <h1 data-i18n="measurements">Misure corporee</h1>
         <div class="form-grid">
-          <label class="field">Data<input id="measureDate" type="date"></label>
-          <label class="field">Peso (kg)<input id="bodyWeight" type="number" step="0.1" placeholder="70.0"></label>
-          <label class="field">Grasso corporeo (%)<input id="bodyFat" type="number" step="0.1" placeholder="14"></label>
-          <label class="field">Petto (cm)<input id="chest" type="number" step="0.1"></label>
-          <label class="field">Vita (cm)<input id="waist" type="number" step="0.1"></label>
-          <label class="field">Braccio (cm)<input id="arm" type="number" step="0.1"></label>
-          <label class="field">Coscia (cm)<input id="thigh" type="number" step="0.1"></label>
+          <label class="field"><span><span data-i18n="date">Data</span></span><input id="measureDate" type="date"></label>
+          <label class="field"><span><span data-i18n="weight">Peso</span> (kg)</span><input id="bodyWeight" type="number" step="0.1" placeholder="70"></label>
+          <label class="field"><span><span data-i18n="fat">Grasso corporeo</span> (%)</span><input id="bodyFat" type="number" step="0.1" placeholder="14"></label>
+          <label class="field"><span><span data-i18n="chest">Petto</span> (cm)</span><input id="chest" type="number" step="0.1"></label>
+          <label class="field"><span><span data-i18n="waist">Vita</span> (cm)</span><input id="waist" type="number" step="0.1"></label>
+          <label class="field"><span><span data-i18n="arm">Braccio</span> (cm)</span><input id="arm" type="number" step="0.1"></label>
+          <label class="field"><span><span data-i18n="thigh">Coscia</span> (cm)</span><input id="thigh" type="number" step="0.1"></label>
         </div>
-        <label class="field">Note<textarea id="bodyNotes" rows="2" placeholder="Note... "></textarea></label>
-        <button id="saveMeasure" class="primary wide">Salva misurazione</button>
-        <h2>Misurazioni precedenti</h2>
-        <div id="measureList" class="stack empty">Nessuna misurazione inserita.
-        </div>
+        <label class="field"><span><span data-i18n="notes">Note</span></span><textarea id="bodyNotes" rows="2" placeholder="Aggiungi una nota…" data-ph="noteHint"></textarea></label>
+        <button id="saveMeasure" class="primary wide" data-i18n="saveMeasure">Salva misurazione</button>
+        <h2 data-i18n="previous">Misurazioni precedenti</h2>
+        <div id="measureList" class="stack empty" data-i18n="noMeasures">Nessuna misurazione inserita.</div>
       </section>
       <section id="settings" class="screen">
-        <p class="eyebrow">PREFERENZE</p>
-        <h1>Impostazioni</h1>
-        <div class="panel">
-          <label class="field">Unità di carico<select id="unit">
-            <option value="kg">Chilogrammi (kg)</option>
-            <option value="lb">Libbre (lb)</option>
+        <p class="eyebrow upper" data-i18n="preferences">Preferenze</p>
+        <h1 data-i18n="settings">Impostazioni</h1>
+        <div class="panel language-panel">
+          <label class="field"><span data-i18n="language">Lingua</span>
+            <select id="language">
+              <option value="auto" data-i18n="auto">Automatica</option>
+              <option value="it" lang="it">Italiano</option>
+              <option value="en" lang="en">English</option>
+              <option value="de" lang="de">Deutsch</option>
+            </select>
+          </label>
+          <p class="muted" data-i18n="languageHint">La lingua si salva subito su questo dispositivo.</p>
+        </div><div class="panel">
+          <label class="field"><span><span data-i18n="unit">Unità di carico</span></span><select id="unit">
+            <option value="kg" data-i18n="kg">Chilogrammi (kg)</option>
+            <option value="lb" data-i18n="lb">Libbre (lb)</option>
           </select></label>
-          <label class="field">Timer recupero (secondi)<input id="restSeconds" type="number" min="10" max="900" value="120"></label>
-          <button id="saveSettings" class="outline wide">Salva preferenze</button>
+          <p data-i18n="unitNote" class="muted">Cambiare unità non converte i carichi già salvati.</p><label class="field"><span><span data-i18n="restSeconds">Timer recupero (secondi)</span></span><input id="restSeconds" type="number" min="10" max="900" value="120"></label>
+          <button id="saveSettings" class="outline wide" data-i18n="saveSettings">Salva preferenze</button>
         </div>
         <div class="panel">
-          <h2>Dati e backup</h2>
-          <p class="muted">I dati di questa versione sono salvati sul dispositivo. Esporta regolarmente un backup JSON. Non è attiva la sincronizzazione cloud.</p>
-          <button id="exportData" class="outline wide">Esporta backup</button>
-          <label class="field">Ripristina backup JSON<input id="importData" type="file" accept="application/json"></label>
+          <h2 data-i18n="backup">Dati e backup</h2>
+          <p class="muted" data-i18n="storage">I dati restano su questo dispositivo, senza sincronizzazione cloud. Esporta regolarmente un backup JSON.</p>
+          <button id="exportData" class="outline wide" data-i18n="export">Esporta backup</button>
+          <label class="field import-field"><span><span data-i18n="import">Ripristina backup JSON</span></span><span data-i18n="choose" class="outline wide choose-file">Scegli file JSON</span><input id="importData" type="file" accept="application/json"></label>
         </div>
-      </section>
+      <p id="release">TESAURON 1.1</p></section>
     </main>
-    <nav class="nav" aria-label="Navigazione principale">
-      <button class="selected" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Home</button>
-      <button data-go="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V20M4 12H20"/></svg>Allenamento</button>
-      <button data-go="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5V10H8M3 10A9 9 0 1 1 4 17M12 7V12L15 14"/></svg>Storico</button>
-      <button data-go="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18L10 11 14 15 21 6M14 6H21V13"/></svg>Progressi</button>
-      <button data-go="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H8M12 6H20M4 18H12M16 18H20M4 12H14M18 12H20M8 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg>Altro</button>
+    <nav class="nav" aria-label="Navigazione principale" data-aria="nav">
+      <button class="selected" aria-current="page" data-go="home"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"></path></svg><span data-i18n="home">Home</span></button>
+      <button data-go="train"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 4V20M4 12H20"></path></svg><span data-i18n="navIt">Allenamento</span></button>
+      <button data-go="history"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 5V10H8M3 10A9 9 0 1 1 4 17M12 7V12L15 14"></path></svg><span data-i18n="history">Storico</span></button>
+      <button data-go="progress"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 18L10 11 14 15 21 6M14 6H21V13"></path></svg><span data-i18n="shortProgress">Progressi</span></button>
+      <button data-go="settings"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M4 6H8M12 6H20M4 18H12M16 18H20M4 12H14M18 12H20M8 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0"></path></svg><span data-i18n="more">Altro</span></button>
     </nav>
-    <dialog id="exerciseDialog"><form method="dialog" id="exerciseForm">
+    <dialog id="exerciseDialog" aria-labelledby="exerciseTitle"><form method="dialog" id="exerciseForm" novalidate="novalidate">
         <div class="dialog-head">
-          <h2>Aggiungi esercizio</h2>
-          <button class="x" type="button" aria-label="Chiudi" value="cancel">×</button>
+          <h2 data-i18n="addExercise" id="exerciseTitle">Aggiungi esercizio</h2>
+          <button class="x" type="button" aria-label="Chiudi" value="cancel" data-aria="close">×</button>
         </div>
-        <label class="field">Nome esercizio<input id="exName" required placeholder="Es. Panca piana"></label>
-        <label class="field">Gruppo muscolare<select id="exMuscle">
-          <option>Petto</option>
-          <option>Schiena</option>
-          <option>Spalle</option>
-          <option>Bicipiti</option>
-          <option>Tricipiti</option>
-          <option>Gambe</option>
-          <option>Addome</option>
-          <option>Polpacci</option>
-          <option>Altro</option>
+        <label class="field"><span><span data-i18n="exerciseName">Nome esercizio</span></span><input id="exName" required placeholder="Es. Panca piana" data-ph="exerciseHint" autocapitalize="sentences"></label>
+        <label class="field"><span><span data-i18n="muscle">Gruppo muscolare</span></span><select id="exMuscle">
+          <option data-i18n="chest" value="Petto">Petto</option>
+          <option data-i18n="back" value="Schiena">Schiena</option>
+          <option data-i18n="shoulders" value="Spalle">Spalle</option>
+          <option data-i18n="biceps" value="Bicipiti">Bicipiti</option>
+          <option data-i18n="triceps" value="Tricipiti">Tricipiti</option>
+          <option data-i18n="legs" value="Gambe">Gambe</option>
+          <option data-i18n="abs" value="Addome">Addome</option>
+          <option data-i18n="calves" value="Polpacci">Polpacci</option>
+          <option data-i18n="other" value="Altro">Altro</option>
         </select></label>
-        <button class="primary wide" value="default">Aggiungi esercizio</button>
+        <button class="primary wide" value="default" data-i18n="addExercise">Aggiungi esercizio</button>
       </form>
     </dialog>
-    <dialog id="timerDialog">
+    <dialog id="timerDialog" aria-labelledby="restTitle">
       <div class="dialog-head">
-        <h2>Recupero</h2>
-        <button class="x" id="closeTimer" aria-label="Chiudi">×</button>
+        <h2 data-i18n="rest" id="restTitle">Recupero</h2>
+        <button class="x" id="closeTimer" aria-label="Chiudi" data-aria="close">×</button>
       </div>
       <div id="timerDisplay" class="timer">02:00</div>
       <div class="row">
-        <button id="timerStart" class="primary wide">Avvia</button>
-        <button id="timerReset" class="outline">Reset</button>
+        <button id="timerStart" class="primary wide" data-state="start">Avvia</button>
+        <button id="timerReset" class="outline" data-i18n="reset">Azzera</button>
       </div>
     </dialog>
-    <div id="toast" role="status" class="toast">
+    <dialog id="restoreDialog" aria-labelledby="restoreTitle">
+      <h2 id="restoreTitle" data-i18n="restoreTitle">Ripristina dati</h2>
+      <p data-i18n="confirmRestore">Sostituire tutti i dati salvati con quelli del backup?</p>
+      <div class="row"><button id="cancelRestore" class="outline wide" data-i18n="keep" autofocus>Annulla</button>
+      <button id="confirmRestore" class="primary wide" data-i18n="replace">Sostituisci</button></div>
+    </dialog><div id="toast" role="status" class="toast" aria-live="polite">
     </div>
-    <script src="app.js"></script>
+    <script src="app.js?v=1.1.0"></script>
   </body>
 </html>
