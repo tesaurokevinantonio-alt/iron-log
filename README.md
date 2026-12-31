@@ -1,21 +1,34 @@
-# TESAURON 1.1
+# TESAURON 1.2 Beta
 
 **BUILD YOUR LEGACY.**
 
 Diario di allenamento in italiano, inglese e tedesco. Interfaccia nera, dettagli verde lime e monogramma T.
 Web app statica installabile (PWA): non richiede un server applicativo, dipendenze esterne o compilazione.
 
-## Aggiornare TESAURON su GitHub Pages
+## Prima di mandare il link
 
-1. Prima di aggiornare, completa la sessione in corso. Apri **Altro → Esporta backup** nella versione che contiene i tuoi dati. Conserva il JSON in privato: non caricarlo su GitHub.
-2. Estrai lo ZIP. Sostituisci i sette file nella stessa cartella già pubblicata, sullo stesso ramo. Non caricare lo ZIP o una sottocartella aggiuntiva. Non rinominare i file, il repository o il sito.
-3. Salva i sette file in un solo commit. Quando la pubblicazione è terminata, riapri il solito indirizzo con la rete attiva. Chiudi e riapri l'app se compare ancora la vecchia grafica.
-4. Controlla storico, record, schede, misure e impostazioni prima di eliminare qualsiasi copia. Se mancano dati, verifica prima di essere nel browser o nell'app installata in cui li avevi salvati. Non cancellare i dati del sito.
-5. Se serve, usa **Altro → Ripristina backup JSON**. La conferma sostituisce i dati locali, senza unirli. Sono supportati anche i backup JSON esportati dalla versione originale.
+1. **Proteggi il diario.** Nella 1.1 termina l’allenamento aperto. Da **Altro → Esporta backup** salva il file JSON in File e controlla che ci sia. Tienilo privato, fuori da GitHub. Conserva anche la copia della 1.1.
+2. **Pubblica l’aggiornamento.** Estrai lo ZIP. Nella stessa cartella del repository che usi per GitHub Pages sostituisci i sette file qui sotto, tutti insieme, mantenendo gli stessi nomi. Non caricare la cartella, lo ZIP o il tuo backup JSON. Se hai già un file di verifica Google, lascialo dov’è. Non rinominare il repository o cambiare indirizzo.
+3. **Verifica la versione.** Dopo la pubblicazione, riapri il solito indirizzo con Internet attivo nello stesso browser oppure dall’icona che usavi. In **Altro** cerca **1.2 Beta**. Se appare ancora la 1.1, chiudi le vecchie schede e riapri. Non eliminare i dati del sito. Controlla se ritrovi lo storico e le misure.
+4. **Provala tu.** Aggiungi un esercizio, indica carico e ripetizioni, spunta la serie. Ricarica e premi **Riprendi allenamento**. Termina, controlla il dettaglio nello **Storico** e prova **Ripeti allenamento**. Se non ti serve la nuova bozza, scartala. Controlla il link di invito in una seconda finestra e prova a inviarti un feedback.
+5. **Invita 3–5 amici per una settimana.** Nella Home tocca **Invita un amico** e scegli la chat o copia il link. Il sito rimane pubblico: l’invito non blocca l’accesso agli altri. Non servono account, pagamenti, Premium o uno store. Non mandare i file agli amici.
 
-La chiave locale `iron-log-v1` e la struttura del JSON sono invariate. Non c'è migrazione distruttiva.
-La disponibilità automatica dello storico richiede la stessa origine (protocollo, dominio e porta) e lo stesso spazio dati del browser o dell'app installata.
-Le copie installate possono conservare temporaneamente nome e icona precedenti: prima di rimuoverle, verifica di avere un backup leggibile.
+File da pubblicare: `README.md`, `app.js`, `icon.svg`, `index.html`, `manifest.webmanifest`, `styles.css`, `sw.js`.
+
+## Per chi prova la beta
+
+- Apri il link con la rete attiva. In **Altro → Installa l’app** trovi le istruzioni per iPhone e Android. Meglio scegliere subito se usare il browser o l’icona Home: potrebbero conservare archivi separati. Le risorse per l’uso offline vengono conservate dopo il primo caricamento online se il browser le supporta e le mantiene.
+- Prova due allenamenti. Dopo il primo prova a ripeterlo dallo Storico: i dati della sessione restano e le spunte ripartono vuote. Per segnalare problemi indica schermo, operazione e cosa è successo.
+- Con **Feedback** puoi scegliere Opinione, Problema o Idea. Il testo viene condiviso solo su tua iniziativa: seleziona la chat di chi ti ha invitato e conferma l’invio oppure usa **Copia messaggio** e incollalo lì. Non inserire misure o dati personali. Il feedback non allega lo storico.
+- In **Altro → Statistiche della beta** puoi attivare i contatori di giorni di utilizzo e allenamenti terminati da quel momento. Restano nel browser. Decidi per ogni feedback se aggiungere i due totali. Spegnendo il conteggio li cancelli, senza cancellare il diario.
+
+## Dati e limiti della prova
+
+- Non è previsto un server per i feedback, né un pannello per contare download o installazioni. Le statistiche sono facoltative e locali. Il destinatario vede chi invia il messaggio se la chat lo identifica. Il sito usa l’hosting configurato dal proprietario, senza servizi di analisi aggiunti dall’app.
+- Il diario resta nella memoria locale del browser, senza account o sincronizzazione cloud. Usa lo stesso sito e lo stesso browser o app installata della 1.1. Il salvataggio automatico riguarda una bozza per volta su questo dispositivo. Il browser potrebbe cancellare i dati: crea copie regolari. Non modificare la stessa sessione in più schede.
+- Il backup JSON comprende allenamenti terminati, schede, misure (incluse le note) e preferenze di allenamento. Non comprende bozza, lingua o contatori beta. Non è cifrato. Dopo l’esportazione controlla che il file sia stato salvato. L’ora indicata nell’app segnala la richiesta, non garantisce il completamento.
+- **Altro → Ripristina backup JSON** accetta anche il formato della 1.1. Prima di importare termina o scarta l’eventuale bozza. Confronta le quantità nell’anteprima. **Sostituisci** rimpiazza il diario, non lo unisce a quello attuale. Se non vedi i tuoi dati, controlla prima il browser o l’icona usata e conserva sempre la copia originale.
+- Il timer di recupero è manuale. Come nella 1.1, cambiare kg/lb modifica l’etichetta senza convertire lo storico. Le schede consentono di dare un nome alla seduta e avviarla. Per riprendere esercizi e serie di una seduta già registrata, usa **Storico → Ripeti allenamento**.
 
 ## Come scegliere la lingua
 
@@ -25,34 +38,9 @@ Le copie installate possono conservare temporaneamente nome e icona precedenti: 
 - I link con `?lang=it`, `?lang=en` e `?lang=de` mostrano la versione richiesta senza riscrivere la preferenza personale. Per cambiarla usa il selettore in alto nelle impostazioni.
 - I menu di sistema, i calendari nativi e i messaggi del browser dipendono anche dalla lingua del dispositivo.
 
-## Se compare ancora il logo IL
+## Manutenzione
 
-La T lime è integrata nella pagina e nelle icone. I file aggiornati usano URL con una versione. Dopo il commit apri online il sito, chiudi le vecchie schede e riapri dal solito collegamento. In **Altro** cerca **TESAURON 1.1** in fondo. Se la vecchia app è ancora attiva, verifica che i nomi pubblicati coincidano con quelli dello ZIP e che non abbiano suffissi come (1) o (2). Non cancellare i dati di Safari. L’icona sulla schermata Home di iOS può restare quella della vecchia installazione anche dopo l’aggiornamento della pagina.
+Versione 1.2.0. Nessuna compilazione. Per le prove locali usa un server HTTP su localhost, ad esempio `python3 -m http.server 8000`, poi apri `http://localhost:8000/`. Evita di condividere link di prova locali. In produzione usa HTTPS. Per rilasci futuri aggiorna insieme la versione della cache del service worker e i riferimenti alle risorse nell’HTML e nel manifest.
 
-## Ricerca Google
+L’aggiornamento conserva il nome e l’icona, le tre lingue e i metadati per la ricerca web. Non esegue commit, non pubblica negli store e non modifica Search Console. Se il sito è già verificato tramite file HTML Google, conserva quel file.
 
-La pagina contiene titolo, descrizione, presentazione visibile sotto “Come funziona TESAURON”, dati strutturati WebApplication, collegamenti alle versioni nelle tre lingue e riferimenti hreflang. Nulla di questo invia a Google il contenuto dello storico. Non pubblicare mai i backup personali nel repository.
-
-1. Dopo l’aggiornamento controlla che il tuo URL pubblico apra il diario senza accesso a GitHub. Copia l’indirizzo della pagina iniziale, con HTTPS e il percorso del progetto, senza parametri. Non usare l’indirizzo della pagina del codice.
-2. In [Google Search Console](https://search.google.com/search-console/) aggiungi una proprietà **Prefisso URL** per quell’indirizzo. Se la proprietà è già verificata, passa al punto 4.
-3. Scegli **Tag HTML**. Incolla il tag di verifica originale nel blocco `<head>` della pagina iniziale accanto al commento SEARCH CONSOLE. Pubblica la modifica, mantieni il tag anche negli aggiornamenti successivi e premi **Verifica**. Non inserire password o token di accesso.
-4. In **Controllo URL** incolla l’indirizzo pubblico, esegui il test dal vivo e scegli **Richiedi indicizzazione**. Puoi controllare anche gli indirizzi con i tre valori di lang. Verifica lo stato in Search Console: Google decide se e quando mostrare la pagina, senza garanzia di posizione o di risultati separati per lingua.
-
-## Funzioni e limiti
-
-- Allenamenti, esercizi, serie, carichi, ripetizioni, volume, storico e record per esercizio.
-- Schede con nome e avvio. Come nella versione originale, manca l'editor completo dei modelli.
-- Misure corporee e note, preferenze kg/lb, timer manuale. Come prima, la scelta kg/lb cambia l'etichetta senza convertire i carichi già salvati.
-- I dati restano nel browser (localStorage), senza account o sincronizzazione cloud. Le sessioni non terminate restano solo in memoria.
-- Cache offline della schermata iniziale e delle risorse dopo l'attivazione del service worker. Per il primo avvio e gli aggiornamenti occorre la rete.
-
-## Prova locale e installazione
-
-Dalla cartella estratta avvia `python3 -m http.server 8000`, poi visita `http://localhost:8000/`.
-Per la pubblicazione usa HTTPS. Non aprire la pagina come file locale.
-Su iPhone apri il sito in Safari e usa **Condividi → Aggiungi alla schermata Home**.
-L'icona SVG ha versioni PNG integrate in HTML e manifest per mantenere sette file.
-
-Per gli aggiornamenti successivi cambia insieme RELEASE nel service worker e i suffissi ?v= nella pagina e nel manifest. Il worker sostituisce le risorse dell’app, non i dati locali. La traduzione è integrata nel JavaScript e non richiede servizi esterni.
-
-La versione 1.1 è predisposta per la pubblicazione, non effettua da sola commit su GitHub, registrazioni in Search Console o pubblicazioni su store.

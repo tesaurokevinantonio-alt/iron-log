@@ -1,5 +1,5 @@
-// TESAURON 1.1. Cambiare RELEASE insieme ai suffissi ?v= nell'HTML.
-const RELEASE = '1.1.0';
+// TESAURON 1.2 Beta. Cambiare RELEASE insieme ai suffissi ?v= nell'HTML.
+const RELEASE = '1.2.0';
 const PREFIX = 'tesauron:' + self.registration.scope + ':static-';
 const CACHE = PREFIX + RELEASE;
 const absolute = path => new URL(path, self.registration.scope).href;

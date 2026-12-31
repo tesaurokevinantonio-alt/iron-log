@@ -1,7 +1,13 @@
 // Ordine delle colonne: italiano, inglese, tedesco.
 const strings = {
+  "repeatSession":["Ripeti allenamento","Repeat workout","Training wiederholen"],
+  "betaLead":["Prova la beta 1.2","Try the 1.2 beta","Beta 1.2 testen"],
+  "firstTry":["Aggiungi un esercizio, inserisci carico e ripetizioni, spunta la serie e premi Termina. Controlla lo Storico, poi lascia un feedback.","Try one set: add an exercise, enter weight and reps, check ✓, then tap Finish. Review it in History and leave feedback.","Teste einen Satz: Übung hinzufügen, Gewicht und Wiederholungen eintragen, abhaken ✓ und beenden. Im Verlauf nachsehen und Feedback geben."],
+  "testInvite":["Ti va di provare TESAURON? È il diario gratuito che sto creando per la palestra. Dopo due allenamenti, tocca Feedback e scrivimi qui qual è la prima cosa che cambieresti.", "Want to try TESAURON, the free workout log I’m building? After two workouts, tap Feedback and tell me in this chat what you’d change first.", "Magst du TESAURON testen? Das ist das kostenlose Trainingstagebuch, das ich gerade entwickle. Tippe nach zwei Trainings auf Feedback und schreib mir hier, was du als Erstes ändern würdest."],
+  "exportNote":["Il backup contiene i dati salvati, non la bozza in corso. Tieni il file privato.","The backup includes saved data, not the current draft. Keep the file private.","Das Backup enthält gespeicherte Daten, nicht den laufenden Entwurf. Bewahre die Datei privat auf."],
+  "nameError":["Impossibile leggere i dati precedenti. Non ripristinare senza una copia valida.","Existing data cannot be read. Do not restore without a valid backup.","Die bisherigen Daten sind nicht lesbar. Stelle sie nur mit gültigem Backup wieder her."],
   "install": ["Installa", "Install", "Installieren"],
-  "journal": ["Il tuo diario", "Your training log", "Dein Trainingstagebuch"],
+  "journal": ["Il tuo diario", "Your journal", "Dein Training"],
   "lead": ["Costruisci", "Build your", "Werde"],
   "lead2": ["la tua", "", ""],
   "accent": ["forza.", "strength.", "stärker."],
@@ -135,7 +141,64 @@ const strings = {
   "aboutText": ["TESAURON è un diario di allenamento per la palestra. Aggiungi un esercizio, indica il carico e le ripetizioni e spunta le serie completate. Tra una serie e l’altra puoi avviare il timer di recupero.", "TESAURON is a workout log for the gym. Add an exercise, enter the weight and reps, then check off each completed set. Start the rest timer between sets.", "TESAURON ist dein Trainingstagebuch fürs Fitnessstudio. Füge eine Übung hinzu, trage Gewicht und Wiederholungen ein und hake jeden abgeschlossenen Satz ab. Zwischen den Sätzen kannst du den Pausentimer starten."],
   "howProgress": ["Quando termini una sessione, puoi rivederla nello storico. In Progressi trovi il volume totale e il carico migliore per ogni esercizio. Puoi registrare anche le misure corporee e aggiungere note.", "After you finish a workout, review it in History. Progress shows your total volume and your best lift for each exercise. You can also log body measurements and add notes.", "Nach dem Training findest du die Einheit im Verlauf. Unter „Fortschritt“ siehst du dein Gesamtvolumen und deine Bestleistung pro Übung. Du kannst auch Körpermaße und Notizen speichern."],
   "howOffline": ["Dopo il primo caricamento online puoi usare il diario anche senza rete. I dati restano nel browser: per spostarli su un altro dispositivo, esporta un backup da Altro.", "Once the app has loaded online, you can use it offline. Your data stays in your browser. To move it to another device, export a backup under More.", "Nach dem ersten Laden mit Internetverbindung kannst du die App offline nutzen. Deine Daten bleiben im Browser. Um sie zu übertragen, exportiere unter „Mehr“ ein Backup."],
-  "languageLinks": ["Versioni linguistiche", "Language versions", "Sprachversionen"]
+  "languageLinks": ["Versioni linguistiche", "Language versions", "Sprachversionen"],
+  "getApp": ["Installa l’app", "Install the app", "App installieren"],
+  "already": ["Stai già usando la versione installata.", "You’re already using the installed app.", "Du nutzt bereits die installierte App."],
+  "ios1": ["Apri il link in Safari, non nella chat.", "Open the link in Safari, not in the chat browser.", "Öffne den Link in Safari statt im Chat."],
+  "ios2": ["Tocca Condividi, poi “Aggiungi alla schermata Home”. Se non lo trovi, apri “Modifica azioni”.", "Tap Share, then “Add to Home Screen”. If it’s missing, check “Edit Actions”.", "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Fehlt der Eintrag, wähle „Aktionen bearbeiten“."],
+  "ios3": ["Se compare, attiva “Apri come app web”. Tocca “Aggiungi”.", "If shown, turn on “Open as Web App”. Tap “Add”.", "Aktiviere ggf. „Als Web-App öffnen“. Tippe auf „Hinzufügen“."],
+  "android1": ["Apri il link in Chrome e tocca il menu ⋮.", "Open the link in Chrome and tap the ⋮ menu.", "Öffne den Link in Chrome und tippe auf das Menü ⋮."],
+  "android2": ["Scegli “Installa e crea scorciatoia” oppure “Aggiungi a schermata Home”, poi conferma l’installazione.", "Choose “Install and create shortcut” or “Add to Home screen”, then confirm installation.", "Wähle „Installieren und Verknüpfung erstellen“ oder „Zum Startbildschirm hinzufügen“ und bestätige die Installation."],
+  "firstUse": ["Apri l’app con internet la prima volta. Prima di cambiare browser o passare all’icona Home, esporta un backup da Altro. Gli archivi possono essere separati.", "Go online for the first launch. Before switching browsers or opening from the Home Screen, export a backup in More. Storage may be separate.", "Starte die App zuerst online. Exportiere unter „Mehr“ ein Backup, bevor du den Browser wechselst oder die App vom Startbildschirm öffnest. Die Daten können getrennt sein."],
+  "invite": ["Invita un amico", "Invite a friend", "Freunde einladen"],
+  "shareApp": ["Condividi TESAURON", "Share TESAURON", "TESAURON teilen"],
+  "appLink": ["Link dell’app", "App link", "App-Link"],
+  "inviteNote": ["Invia il link gratuito a chi si allena con te. Il tuo diario resta privato.", "Send the free link to a training partner. Your log stays private.", "Teile den kostenlosen Link mit deinem Trainingspartner. Dein Tagebuch bleibt privat."],
+  "copyLink": ["Copia link", "Copy link", "Link kopieren"],
+  "copied": ["Copiato. Incollalo nella chat.", "Copied. Paste it in the chat.", "Kopiert. Füge den Text in den Chat ein."],
+  "manualCopy": ["Seleziona il testo e copialo nella chat.", "Select the text and copy it into the chat.", "Wähle den Text aus und kopiere ihn in den Chat."],
+  "shareFallback": ["Condivisione non disponibile. Usa il pulsante di copia.", "Sharing unavailable. Use the copy button.", "Teilen ist nicht verfügbar. Verwende die Kopiertaste."],
+  "feedback": ["Feedback", "Feedback", "Feedback"],
+  "feedbackHint": ["Scegli la chat di chi ti ha invitato e invia il messaggio. Puoi anche copiarlo.", "Send your message to the person who invited you in their chat, or copy it.", "Schicke die Nachricht im Chat an die Person, die dich eingeladen hat, oder kopiere sie."],
+  "topic": ["Tipo di feedback", "Feedback type", "Art der Rückmeldung"],
+  "thought": ["Opinione", "Review", "Meinung"],
+  "bug": ["Problema", "Bug", "Fehler"],
+  "idea": ["Idea", "Idea", "Vorschlag"],
+  "message": ["Il tuo messaggio", "Your message", "Deine Nachricht"],
+  "thoughtHint": ["Cosa ti è piaciuto? Cosa cambieresti?", "What worked well? What would you change?", "Was hat dir gefallen? Was würdest du ändern?"],
+  "bugHint": ["Dove hai avuto difficoltà? Cosa è successo?", "Where did you get stuck? What happened?", "Wo bist du nicht weitergekommen? Was ist passiert?"],
+  "ideaHint": ["Cosa vorresti fare durante il prossimo allenamento?", "What would you like to do in your next workout?", "Was möchtest du beim nächsten Training machen?"],
+  "attachStats": ["Includi questi due contatori", "Include these two counts", "Diese beiden Zahlen teilen"],
+  "privateHint": ["Condividi solo ciò che scrivi e gli eventuali contatori selezionati. Evita dati personali. Non alleghiamo il diario.", "Only your message and any selected counts are shared. Avoid personal details. Your log is not attached.", "Nur dein Text und ausgewählte Zähler werden geteilt. Vermeide persönliche Angaben. Dein Tagebuch bleibt privat."],
+  "shareFeedback": ["Condividi feedback", "Share feedback", "Feedback teilen"],
+  "copyMessage": ["Copia messaggio", "Copy message", "Nachricht kopieren"],
+  "requiredText": ["Scrivi prima un messaggio.", "Write a message first.", "Schreib zuerst eine Nachricht."],
+  "testStats": ["Statistiche della beta", "Beta statistics", "Beta-Statistik"],
+  "localInfo": ["Contatori facoltativi per questo browser. Restano qui e puoi aggiungerli al feedback. Nessun invio automatico.", "Optional counters for this browser. They stay here unless you add them to feedback. Nothing is sent automatically.", "Freiwillige Zähler für diesen Browser. Sie bleiben hier, bis du sie mit deinem Feedback teilst. Kein automatischer Versand."],
+  "localOn": ["Conta l’uso da oggi", "Count usage from today", "Nutzung ab heute zählen"],
+  "localOff": ["Se disattivi il conteggio, i due contatori vengono cancellati. Gli allenamenti restano salvati.", "Switching this off clears both counters, not your workouts.", "Beim Ausschalten werden beide Zähler gelöscht. Deine Trainings bleiben gespeichert."],
+  "activeDays": ["Giorni di utilizzo", "Active days", "Nutzungstage"],
+  "sessionsDone": ["Allenamenti completati", "Workouts completed", "Beendete Trainings"],
+  "statError": ["Non posso aggiornare i contatori. Verifica lo spazio del browser.", "Could not update counters. Check browser storage.", "Zähler konnten nicht aktualisiert werden. Prüfe den Browserspeicher."],
+  "noExport": ["Nessuna esportazione richiesta in questo browser.", "No export requested in this browser.", "In diesem Browser wurde noch kein Export angefordert."],
+  "exportAt": ["Ultima richiesta di esportazione: {n}. Verifica il file.", "Last export requested: {n}. Check the file.", "Letzter Export angefordert: {n}. Überprüfe die Datei."],
+  "here": ["Su questo dispositivo", "On this device", "Auf diesem Gerät"],
+  "backupFile": ["Nel backup", "In backup", "Im Backup"],
+  "exportWarn": ["Il file contiene anche le misure e le note. Conservalo in privato.", "The file includes measurements and notes. Keep it private.", "Die Datei enthält Messwerte und Notizen. Bewahre sie privat auf."],
+  "downloadError": ["Esportazione non riuscita. Riprova dal browser.", "Export failed. Try in the browser.", "Export fehlgeschlagen. Versuche es im Browser."],
+  "replaceDraft": ["Allenamento in corso", "Workout in progress", "Laufendes Training"],
+  "draftWarn": ["Avviare la scheda elimina le serie non salvate. Vuoi continuare l’allenamento in corso?", "Starting a plan discards unsaved sets. Continue your current workout?", "Wenn du einen Plan startest, gehen ungespeicherte Sätze verloren. Möchtest du dein Training fortsetzen?"],
+  "resumeWorkout": ["Riprendi allenamento", "Resume workout", "Training fortsetzen"],
+  "discardDraft": ["Scarta e avvia la scheda", "Discard and start plan", "Verwerfen und Plan starten"],
+  "setHint": ["Inserisci le ripetizioni e spunta ✓ le serie da salvare prima di terminare.", "Enter reps and check ✓ the sets you want to save before finishing.", "Gib die Wiederholungen ein und hake die Sätze vor dem Beenden ab."],
+  "savedLocally": ["Bozza salvata sul dispositivo", "Draft saved on this device", "Entwurf auf diesem Gerät gespeichert"],
+  "draftFailed": ["Bozza non salvata. Non chiudere l’app.", "Draft not saved. Keep the app open.", "Entwurf nicht gespeichert. Lass die App geöffnet."],
+  "checkReps": ["Controlla le serie spuntate: servono ripetizioni intere positive e un carico non negativo.", "Checked sets need positive whole reps and a weight of zero or more.", "Markierte Sätze benötigen positive ganze Wiederholungen und ein Gewicht ab null."],
+  "draftBlock": ["Termina o scarta la sessione prima di ripristinare i dati.", "Finish or discard the current workout before restoring data.", "Beende oder verwirf dein Training vor der Wiederherstellung."],
+  "drop": ["Scarta allenamento", "Discard workout", "Training verwerfen"],
+  "dropQuestion": ["Eliminare la bozza? Gli allenamenti terminati resteranno nello storico.", "Delete this draft? Completed workouts will stay in History.", "Entwurf löschen? Beendete Trainings bleiben im Verlauf."],
+  "conflict": ["Dati cambiati in un’altra finestra. Riapri l’app prima di salvare.", "Data changed in another window. Reopen the app before saving.", "Daten wurden in einem anderen Fenster geändert. Öffne die App vor dem Speichern erneut."],
+  "setDetails": ["Dettagli delle serie", "Set details", "Satzdetails"]
 };
 
 const languages = ['it', 'en', 'de'];
@@ -215,7 +278,7 @@ function workoutTitle(w) {
   return esc(w.name);
 }
 let defaultTitle = true;
-$('#workoutName').oninput = () => defaultTitle = false;
+$('#workoutName').oninput = () => { defaultTitle = false; saveDraft(); };
 
 function translatePage() {
   lang = linkLanguage || (preference === 'auto' ? detectLanguage() : preference);
@@ -229,6 +292,7 @@ function translatePage() {
   $('#language').value = linkLanguage || preference;
   $('#language option[value="auto"]').textContent = t('auto') + ' · ' + detectLanguage().toUpperCase();
   $('#langCode').textContent = lang.toUpperCase();
+  $('#installBtn').title=t('getApp');
   if (defaultTitle) $('#workoutName').value = t('free');
   $('#timerStart').textContent = t($('#timerStart').dataset.state);
   $('#toast').classList.remove('show');
@@ -278,7 +342,10 @@ function load() {
 function save() {
   if (!storageError) {
     try {
-      localStorage.setItem(KEY, JSON.stringify(db));
+      if(localStorage.getItem(KEY)!==lastSaved) { toast(t('conflict')); return false; }
+      const next = JSON.stringify(db);
+      localStorage.setItem(KEY, next);
+      lastSaved = next;
       renderAll();
       return true;
     } catch { /* mostra il problema senza azzerare i dati */ }
@@ -322,6 +389,12 @@ function countExercises(n, saved=false) {
   return t(saved ? (n===1?'savedOne':'savedMany') : (n===1?'oneExercise':'manyExercises'),n);
 }
 function renderAll() {
+  $('#firstGuide').hidden=db.workouts.length>0 || hasDraft();
+  $('#storageAlert').hidden=!storageError;
+  updateDraftLabels();
+  updateBackupHint();
+  $('#recentHeading').hidden=$('#recentList').hidden=!db.workouts.length;
+  $('#exportData').disabled=storageError;
   const history = [...db.workouts].reverse();
   const best = bestMap(), records = Object.keys(best);
   $('#workoutCount').textContent = history.length;
@@ -331,17 +404,18 @@ function renderAll() {
   const title = w => `<div class="card-title"><b>${workoutTitle(w)}</b><small>${dateLabel(w.date)}</small></div>`;
   list('recentList', history.slice(0,3), w =>
     `<div class="history-card">${title(w)}<p class="muted">${countExercises(w.exercises.length)} · ${fmt(workoutVolume(w))} ${unit()}</p></div>`, 'noRecent');
-  list('historyList', history, w =>
+  list('historyList', history, (w,i) =>
     `<div class="history-card">${title(w)}<p class="muted">${w.exercises.map(e=>esc(e.name)).join(' · ')}</p>
-    <b>${t('volume')}: ${fmt(workoutVolume(w))} ${unit()}</b></div>`, 'noHistory');
+    <b>${t('volume')}: ${fmt(workoutVolume(w))} ${unit()}</b>${sessionDetails(w)}
+    <button class="outline repeat-session wide" data-repeat="${i}">${t('repeatSession')}</button></div>`, 'noHistory');
   list('planList', db.plans, (p,i) =>
     `<div class="plan-card"><div class="card-title"><b>${esc(p.name)}</b><button class="text-btn" data-plan="${i}">${t('start')}</button></div><small>${countExercises(p.exercises.length,true)}</small></div>`, 'noPlans');
-  each('[data-plan]', b => b.onclick = () => {
-    const plan = db.plans[+b.dataset.plan];
-    current = JSON.parse(JSON.stringify(plan.exercises));
-    defaultTitle = false;
-    $('#workoutName').value = plan.name;
-    go('train');
+  each('[data-plan],[data-repeat]', b => b.onclick = () => {
+    const plan = b.dataset.repeat!==undefined ? history[+b.dataset.repeat] : db.plans[+b.dataset.plan];
+    if(hasDraft()) {
+      planToStart=plan;
+      $('#draftDialog').showModal();
+    } else beginPlan(plan);
   });
   const total = history.reduce((a,w)=>a+workoutVolume(w),0);
   $('#totalVolume').textContent = fmt(total)+' '+unit();
@@ -391,15 +465,18 @@ function renderExercises() {
     const s = current[+x.dataset.e].sets[+x.dataset.s], k = x.dataset.k;
     s[k] = k === 'done' ? x.checked : Number(x.value);
     updateLive();
+    saveDraft();
   });
   el.querySelectorAll('[data-addset]').forEach(b => b.onclick = () => {
     const sets = current[+b.dataset.addset].sets;
     sets.push({weight:sets[sets.length-1]?.weight || 0, reps:0, done:false});
     renderExercises();
+    saveDraft();
   });
   el.querySelectorAll('[data-remove]').forEach(b => b.onclick = () => {
     current.splice(+b.dataset.remove,1);
     renderExercises();
+    saveDraft();
   });
   el.querySelectorAll('[data-timer]').forEach(b => b.onclick = openTimer);
   updateLive();
@@ -422,9 +499,15 @@ $('#exerciseForm').onsubmit = event => {
   $('#exerciseDialog').close();
   field.value = '';
   renderExercises();
+  saveDraft();
 };
 $('#finishWorkout').onclick = () => {
   if (!current.length) return toast(t('needExercise'));
+  if ([...document.querySelectorAll('.set-row input[type=number]')].some(i=>i.validity.badInput)) return toast(t('checkReps'));
+  if (current.some(e=>e.sets.some(s=>s.done &&
+      (!Number.isSafeInteger(Number(s.reps)) || s.reps<=0 || !Number.isFinite(Number(s.weight)) || s.weight<0)))) {
+    return toast(t('checkReps'));
+  }
   const exercises = current.map(e => ({...e,sets:e.sets.filter(s=>s.done && s.reps>0)}))
     .filter(e=>e.sets.length);
   if (!exercises.length) return toast(t('needSet'));
@@ -433,10 +516,12 @@ $('#finishWorkout').onclick = () => {
     name:name || t('free'), defaultName:defaultTitle || !name,
     date:new Date().toLocaleDateString('it-IT'), exercises
   });
+  try {
+    if (localStorage.getItem(DRAFT)!==draftRaw) { db.workouts.pop(); return toast(t('conflict')); }
+  } catch { db.workouts.pop(); return toast(t('noStore')); }
   if (!save()) { db.workouts.pop(); return; }
-  current = [];
-  defaultTitle = true;
-  $('#workoutName').value = t('free');
+  countUsage(true);
+  resetSession();
   go('home');
   toast(t('workoutSaved'));
 };
@@ -474,14 +559,7 @@ function syncSettings() {
   $('#unit').value = unit();
   $('#restSeconds').value = db.settings.restSeconds || 120;
 }
-$('#exportData').onclick = () => {
-  const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'tesauron-backup.json';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
+$('#exportData').onclick = exportJournal;
 function validBackup(data) {
   const numeric = v => (typeof v === 'string' || typeof v === 'number') && Number.isFinite(Number(v));
   const exercise = e => e && typeof e.name === 'string' && Array.isArray(e.sets) &&
@@ -495,13 +573,31 @@ function validBackup(data) {
     Array.isArray(data.measurements) && data.measurements.every(m => m && typeof m === 'object' && !Array.isArray(m));
 }
 
+// Controlli per i file importati; non modificano mai l'archivio della 1.1.
+function validImport(data) {
+  const safeNumber = n => (typeof n==='number' || typeof n==='string' && n.trim()!=='') && Number.isFinite(Number(n));
+  const okDate = v => typeof v==='string' && v.trim().length>0;
+  const seconds=Number(data.settings.restSeconds);
+  const knownMeasurement = ['weight','fat','chest','waist','arm','thigh'];
+  if (!Number.isInteger(seconds) || seconds>900) return false;
+  const okSession = item => item.exercises.every(ex => (ex.muscle==null || typeof ex.muscle==='string') &&
+    ex.sets.every(s=>safeNumber(s.weight) && s.weight>=0 && safeNumber(s.reps) &&
+       Number.isSafeInteger(+s.reps) && s.reps>=0));
+  return data.workouts.every(w=>okDate(w.date) && okSession(w)) && data.plans.every(okSession) &&
+    data.measurements.every(m=> (m.date==null||typeof m.date==='string') &&
+      (m.notes==null || typeof m.notes==='string') &&
+      knownMeasurement.every(k=>m[k]==null || m[k]==='' || safeNumber(m[k])));
+}
 let pendingBackup = null;
 $('#importData').onchange = async event => {
   const input = event.target, file = input.files[0];
   if (!file) return;
   try {
+    if(file.size>16*1024*1024) return toast(t('invalid'));
     const data = JSON.parse(await file.text());
-    if (!validBackup(data)) return toast(t('invalid'));
+    if (!validBackup(data) || !validImport(data)) return toast(t('invalid'));
+    if (hasDraft()) return toast(t('draftBlock'));
+    $('#backupPreview').innerHTML=backupLine('here',db)+backupLine('backupFile',data);
     pendingBackup = data;
     $('#restoreDialog').showModal();
   } catch (error) {
@@ -515,8 +611,13 @@ $('#confirmRestore').onclick = () => {
   $('#restoreDialog').close();
   if (!data) return;
   try {
-    localStorage.setItem(KEY, JSON.stringify(data));
+    if(hasDraft()) return toast(t('draftBlock'));
+    if(localStorage.getItem(KEY)!==lastSaved || localStorage.getItem(DRAFT)!==draftRaw) return toast(t('conflict'));
+    const next=JSON.stringify(data);
+    localStorage.setItem(KEY, next);
+    lastSaved=next;
     storageError = false;
+    try { localStorage.removeItem(EXPORTED); } catch {}
     db = data;
     syncSettings();
     renderAll();
@@ -558,8 +659,9 @@ $('#timerStart').onclick = () => {
   }
   if (!timerLeft) resetTimer();
   timerButton('pause');
+  const due=Date.now()+timerLeft*1000;
   timerId = setInterval(() => {
-    timerLeft = Math.max(0, timerLeft-1);
+    timerLeft = Math.max(0, Math.ceil((due-Date.now())/1000));
     showTimer();
     if (!timerLeft) {
       stopTimer();
@@ -567,21 +669,274 @@ $('#timerStart').onclick = () => {
       $('#timerDialog').close();
       toast(t('restEnd'));
     }
-  }, 1000);
+  }, 250);
 };
 $('#timerReset').onclick = resetTimer;
+// Funzioni di prova: nessun server di raccolta, nessun invio in background.
+const COUNTERS = 'tesauron.beta12.counts';
+const EXPORTED = 'tesauron.lastExportRequest';
+const DRAFT = 'tesauron.session12';
+const appRoot = new URL('./',location.href).href;
+const brandName = $('.brand').textContent.trim();
+let feedbackTopic = 'thought';
+const boxStatus = (box, text) => box.querySelector('.send-status').textContent = text;
+function readCounters() {
+  try {
+    const data = JSON.parse(localStorage.getItem(COUNTERS));
+    if (data && Number.isSafeInteger(data.days) && data.days>0 &&
+      Number.isSafeInteger(data.sessions) && data.sessions>=0 && typeof data.day==='string') return data;
+  } catch { /* Nessun consenso in caso di archivio non leggibile. */ }
+  return null;
+}
+function countUsage(workout=false, enable=false) {
+  try {
+    let counts = readCounters();
+    if (!counts && !enable) return;
+    if (!counts) counts = {days:0, sessions:0, day:''};
+    const today = localDay();
+    if (today!==counts.day) { counts.days++; counts.day=today; }
+    if (workout) counts.sessions++;
+    localStorage.setItem(COUNTERS, JSON.stringify(counts));
+  } catch { return false; }
+  return true;
+}
+function showStats() {
+  const c = readCounters();
+  $('#statsOn').checked = !!c;
+  $('#localTotals').hidden = !c;
+  $('#daysCount').textContent = c ? fmt(c.days) : '';
+  $('#completedCount').textContent = c ? fmt(c.sessions) : '';
+}
+$('#statsOn').onchange = e => {
+  const box = $('#statsDialog');
+  boxStatus(box,'');
+  try {
+    if (e.target.checked) {
+      if (!countUsage(false,true)) boxStatus(box,t('statError'));
+    } else localStorage.removeItem(COUNTERS);
+  } catch { boxStatus(box,t('statError')); }
+  showStats();
+};
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) countUsage();
+});
+function feedbackStats() {
+  const c = readCounters();
+  return c ? t('activeDays')+': '+fmt(c.days)+' · '+t('sessionsDone')+': '+fmt(c.sessions) : '';
+}
+function setTopic(key) {
+  feedbackTopic = key;
+  $('#feedbackDialog .manual-text')?.remove();
+  boxStatus($('#feedbackDialog'),'');
+  each('[data-topic]', b=>b.setAttribute('aria-pressed',String(b.dataset.topic===key)));
+  $('#feedbackBody').placeholder=t(key+'Hint');
+}
+each('[data-topic]',b=>b.onclick=()=>setTopic(b.dataset.topic));
+const installed = () => navigator.standalone===true || matchMedia('(display-mode: standalone)').matches;
+function openBeta(id) {
+  const dialog = $('#'+id);
+  if (!dialog || dialog.open) return;
+  if (dialog.querySelector('.send-status')) boxStatus(dialog,'');
+  const manual = dialog.querySelector('.manual-text');
+  if (manual) manual.remove();
+  if (id==='feedbackDialog') {
+    $('#includeStats').checked = false;
+    const counts = feedbackStats();
+    $('#statSummary').textContent=counts;
+    $('#includeWrap').hidden=$('#statSummary').hidden=!counts;
+    $('#sendFeedback').hidden=!navigator.share;
+    setTopic(feedbackTopic);
+  }
+  if (id==='inviteDialog') {
+    $('#betaUrl').value=appRoot;
+    $('#inviteShare').hidden=!navigator.share;
+  }
+  if (id==='statsDialog') showStats();
+  if (id==='installDialog') {
+    const android=/Android/i.test(navigator.userAgent);
+    $('#iosHelp').open=!android && !installed();
+    $('#androidHelp').open=android && !installed();
+    $('#alreadyApp').hidden=!installed();
+    $('#installNow').hidden=!deferredPrompt || installed();
+  }
+  dialog.showModal();
+}
+each('[data-open]',b=>b.onclick=()=>openBeta(b.dataset.open));
+each('[data-dismiss]',b=>b.onclick=()=>b.closest('dialog').close());
+$('#feedbackWithStats').onclick=()=>{
+  $('#statsDialog').close();
+  openBeta('feedbackDialog');
+};
+$('#feedbackBody').oninput=()=>{
+  boxStatus($('#feedbackDialog'),'');
+  $('#feedbackDialog .manual-text')?.remove();
+};
+$('#includeStats').onchange=()=>{
+  $('#feedbackDialog .manual-text')?.remove();
+  boxStatus($('#feedbackDialog'),'');
+};
+function feedbackText() {
+  const body=$('#feedbackBody').value.trim();
+  if (!body) {
+    boxStatus($('#feedbackDialog'),t('requiredText'));
+    $('#feedbackBody').focus();
+    return '';
+  }
+  const stats=$('#includeStats').checked ? $('#statSummary').textContent : '';
+  return [brandName+' 1.2 Beta · '+t(feedbackTopic),body,stats].filter(Boolean).join('\n\n');
+}
+async function copyText(box, text) {
+  if (!text) return;
+  box.querySelector('.manual-text')?.remove();
+  try {
+    await navigator.clipboard.writeText(text);
+    boxStatus(box,t('copied'));
+  } catch {
+    // Il testo esatto resta selezionabile anche senza API appunti.
+    const manual=document.createElement('textarea');
+    manual.className='manual-text'; manual.readOnly=true;
+    manual.value=text; manual.rows=4;
+    manual.setAttribute('aria-label',t('manualCopy'));
+    box.appendChild(manual);
+    boxStatus(box,t('manualCopy'));
+    manual.focus(); manual.select();
+  }
+}
+async function shareContent(box,payload) {
+  boxStatus(box,'');
+  try { await navigator.share(payload); }
+  catch(error) {
+    if(error.name!=='AbortError') boxStatus(box,t('shareFallback'));
+  }
+}
+$('#inviteShare').onclick = () => shareContent($('#inviteDialog'),
+  {title:brandName,text:t('testInvite'),url:appRoot});
+$('#inviteCopy').onclick = () => copyText($('#inviteDialog'),appRoot);
+$('#betaUrl').onclick = event => event.target.select();
+$('#sendFeedback').onclick = () => {
+  const text=feedbackText();
+  if (text) shareContent($('#feedbackDialog'),{text});
+};
+$('#copyFeedback').onclick = () => copyText($('#feedbackDialog'),feedbackText());
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
-  deferredPrompt = event;
-  $('#installBtn').hidden = false;
+  deferredPrompt=event;
+  $('#installNow').hidden=false;
 });
-$('#installBtn').onclick = async () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt = null;
-    $('#installBtn').hidden = true;
-  }
+$('#installBtn').onclick = () => openBeta('installDialog');
+$('#installBtn').hidden=installed();
+window.addEventListener('appinstalled',()=>{
+  deferredPrompt=null;
+  $('#installNow').hidden=$('#installBtn').hidden=true;
+  $('#installDialog').close();
+});
+$('#installNow').onclick=async () => {
+  const request = deferredPrompt;
+  if(!request) return;
+  deferredPrompt=null;
+  $('#installNow').hidden=true;
+  try {
+    await request.prompt();
+    if ((await request.userChoice).outcome==='accepted') $('#installDialog').close();
+  } catch { $('#androidHelp').open=true; }
 };
+
+// Una sessione aperta è separata dai dati definitivi e dal backup 1.1.
+let draftStatus = '', draftRaw = null, planToStart = null, lastSaved;
+function hasDraft() { return current.length>0 || !defaultTitle; }
+function updateDraftLabels() {
+  const button = $('.start-cta span');
+  button.textContent=t(hasDraft()?'resumeWorkout':'newWorkout');
+  $('#discardWorkout').hidden=!hasDraft();
+  $('#draftStatus').hidden=!draftStatus || !hasDraft();
+  $('#draftStatus').textContent=draftStatus?t(draftStatus):'';
+  $('#draftStatus').classList.toggle('warn',draftStatus==='draftFailed');
+  $('#firstGuide').hidden=db.workouts.length>0 || hasDraft();
+}
+function saveDraft() {
+  try {
+    if (localStorage.getItem(DRAFT)!==draftRaw) throw Error();
+    const raw=hasDraft()?JSON.stringify({name:$('#workoutName').value,defaultTitle,exercises:current}):null;
+    if(raw!==draftRaw) {
+      if(raw===null) localStorage.removeItem(DRAFT);
+      else localStorage.setItem(DRAFT,raw);
+      draftRaw=raw;
+    }
+    draftStatus=raw?'savedLocally':'';
+  } catch { draftStatus='draftFailed'; }
+  updateDraftLabels();
+}
+function loadDraft() {
+  try {
+    lastSaved=localStorage.getItem(KEY);
+    draftRaw=localStorage.getItem(DRAFT);
+    if(!draftRaw) return;
+    const d=JSON.parse(draftRaw);
+    if (!d || typeof d.defaultTitle!=='boolean' || !validBackup({...db,plans:[d]})) throw Error();
+    current=d.exercises; defaultTitle=d.defaultTitle;
+    $('#workoutName').value=defaultTitle?t('free'):d.name;
+    draftStatus='savedLocally';
+  } catch { draftStatus='draftFailed'; }
+}
+function beginPlan(plan) {
+  current=plan.exercises.map(e=>({...e,sets:e.sets.map(s=>({...s,done:false}))}));
+  defaultTitle=plan.defaultName===true;
+  $('#workoutName').value=defaultTitle?t('free'):plan.name;
+  saveDraft();
+  go('train');
+}
+function resetSession() {
+  current=[]; defaultTitle=true;
+  $('#workoutName').value=t('free');
+  saveDraft();
+}
+$('#discardWorkout').onclick = () => {
+  if(!confirm(t('dropQuestion'))) return;
+  resetSession();
+  renderExercises();
+  go('home');
+};
+$('#resumeDraft').onclick = () => { $('#draftDialog').close(); go('train'); };
+$('#replaceDraft').onclick=()=>{
+  $('#draftDialog').close();
+  if (planToStart) beginPlan(planToStart);
+  planToStart=null;
+};
+$('#draftDialog').onclose = ()=> planToStart=null;
+function sessionDetails(w) {
+  const entries = w.exercises.map(e=>{
+    const checked=e.sets.filter(s=>s.done).map(s=>fmt(s.weight)+' '+unit()+' × '+fmt(s.reps));
+    return '<p><b>'+esc(e.name)+'</b><br>'+checked.join(' · ')+'</p>';
+  }).join('');
+  return '<details class="set-log"><summary>'+t('setDetails')+'</summary>'+entries+'</details>';
+}
+function backupLine(title, data) {
+  return '<div class="summary-block"><b>'+t(title)+'</b>'+
+    ['workouts','plans','measurements'].map(key=>
+    '<div class="number-line"><span>'+t(key)+'</span><b>'+fmt(data[key].length)+'</b></div>').join('')+'</div>';
+}
+function updateBackupHint() {
+  let stamp;
+  try { stamp = new Date(Number(localStorage.getItem(EXPORTED))); } catch {}
+  $('#backupHint').textContent=stamp && stamp.getTime()>0 ? t('exportAt',stamp.toLocaleString(locales[lang])):t('noExport');
+}
+function exportJournal() {
+  if(storageError) return toast(t('noStore'));
+  try {
+    const blob = new Blob([JSON.stringify(db,null,2)], {type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='tesauron-'+localDay()+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    try { localStorage.setItem(EXPORTED,String(Date.now())); } catch {}
+    updateBackupHint();
+    toast(t('exportWarn'));
+  } catch { toast(t('downloadError')); }
+}
+
+loadDraft();
+countUsage();
 syncSettings();
 translatePage();
 if (storageError) toast(t('noStore'));
