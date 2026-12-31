@@ -1,20 +1,26 @@
-# TESAURON 1.3 Beta · BUILD YOUR LEGACY
+# TESAURON 1.3.1 Beta · BUILD YOUR LEGACY
 
-Diario di allenamento installabile, in italiano, inglese e tedesco. Questa versione non richiede un account né un abbonamento.
+Diario di allenamento installabile per GitHub Pages · italiano, inglese e tedesco.
 
-## Aggiornamento dalla 1.2 su GitHub Pages
+## Pubblicazione: dalla 1.2 o dalla 1.3 alla 1.3.1 Beta
 
-1. Prima di pubblicare, avvisa i tester di terminare l'eventuale allenamento aperto e fare **Altro → Esporta backup**. Conserva il file JSON fuori da GitHub. Conserva anche una copia dei file della versione 1.2.
-2. Estrai lo ZIP. Apri il repository esistente su GitHub e, nello stesso ramo e nella stessa cartella che contengono già index.html, usa **Add file → Upload files**. Carica insieme tutti i 12 file qui sotto, sovrascrivendo quelli con lo stesso nome. Conferma con un solo **Commit changes**. Non caricare la cartella esterna, lo ZIP, i backup, le foto o le schede personali. Non eliminare altri file del sito.
-3. Aspetta il completamento della pubblicazione in Pages. Con Internet attivo, riapri la stessa app dalla stessa icona e cerca **1.3 BETA** in Home. Se vedi ancora la 1.2 chiudi tutte le finestre dell'app e riapri la stessa icona dopo qualche minuto. Non cancellare i dati del sito e non disinstallare l'app. Il passaggio non è istantaneo e richiede almeno un accesso online.
-4. Controlla storico e schede prima di condividere l'aggiornamento. Il link già condiviso resta valido se mantieni lo stesso sito e lo stesso percorso. Per i test locali servi questa cartella con un server HTTP su localhost, non aprire direttamente index.html come file. Per il telefono usa HTTPS.
+1. Termina le sedute in corso. Apri **Altro → Esporta backup** e conserva il JSON fuori dal repository. Ripeti per ogni diario. Tieni anche una copia del vecchio sito. Non pubblicare file personali.
+2. Estrai lo ZIP. Nel **repository già usato**, apri lo stesso ramo e la stessa cartella in cui c’è index.html. Su GitHub usa **Add file → Upload files**. Carica insieme i **14 file estratti** (compresi training.webp e tutorials.js), sostituisci i file omonimi e premi **Commit changes** una volta. Non caricare lo ZIP o la cartella esterna. Non eliminare file di verifica o altri contenuti del sito.
+3. Controlla che la pubblicazione su GitHub Pages sia riuscita. Riapri la stessa icona con una connessione attiva. Cerca **1.3.1 BETA** in Home. Se vedi ancora la versione precedente, chiudi le finestre dell’app e riapri la stessa icona dopo qualche minuto. La consegna non è immediata: dipende anche dalla cache del dispositivo. Non rimuovere l’icona e non cancellare i dati del sito.
+4. Controlla schede e storico prima di condividere. Se lasci invariati sito e percorso, puoi continuare a condividere lo stesso link. Uno ZIP da solo non aggiorna un sito.
 
 ## Prima prova
 
-- **Personalizza la Home** per nome e obiettivo settimanale. Per partire senza una scheda scegli **Programmi** e modifica un esempio, oppure inizia una seduta libera. Spunta le serie fatte e premi **Termina** per registrarle nello storico. Salvare la scheda conserva invece un modello riutilizzabile.
+- **Home**: scegli livello e percorso. I percorsi Donna e Uomo sono selezioni, non vincoli. Tutte mostra l’intero catalogo. Con una seduta già aperta la Home mette in primo piano la ripresa. Per le schede personali usa Programmi.
+- **48 schede**: 16 per livello, 68 sedute in totale. Apri la raccolta dal numero di schede in Home. Filtra per luogo, attrezzatura, durata per seduta, obiettivo e metodo. Il cuore aggiunge ai preferiti del diario locale. Apri l’anteprima, controlla serie e pause e scegli il giorno se la scheda ne contiene più di uno. Avvia la seduta oppure salva il modello.
+- **Serie guidate**: nelle schede pronte originali trovi multiserie, piramidale, tri-set e stripping. Il tri-set guida fra tre esercizi, lo stripping propone una riga per ogni riduzione. Inserisci il carico realmente usato. I modelli scritti a mano o importati non attivano automaticamente queste tecniche. Spunta solo le serie fatte e termina la seduta per salvarle.
+- **Video**: 48 brevi animazioni MP4 senza audio, consultabili anche al rallentatore. Sono esempi schematici, non riprese dal vivo. Coprono i movimenti delle schede pronte, non tutta la libreria né ogni esercizio importato. Non è necessario caricare video personali.
+- **Tabata**: un’opzione per livello. Consulta i tutorial prima dell’avvio. Il timer alterna i due movimenti per otto intervalli di 20 s di lavoro e 10 s di pausa, dopo la preparazione. Non richiede sforzo massimale. Il timer va in pausa quando lasci la schermata. Non chiudere l’app: il conto parziale non si recupera se il processo termina. Alla fine scegli Salva nello storico.
+- **Chiedi a TESAURON**: tocca il punto interrogativo. Prova “Ho 20 minuti a casa”, poi “E senza attrezzi?”, “Video squat”, “Come funziona il piramidale?”. È una guida locale per l’uso dell’app, non una connessione a ChatGPT, non un servizio medico né un coach che sceglie i carichi.
+- Prima della seduta controlla la tecnica, la disponibilità degli attrezzi e il tempo. Riscaldati e adatta ritmo, carichi e recuperi alla tua esperienza. In caso di difficoltà con un movimento fai verificare la tecnica da un istruttore.
+
 - **Scansiona scheda**: scegli una foto nitida e dritta, limita l'area al testo utile e tocca **Leggi foto**. Con **Importa file di testo** puoi anche caricare un file .txt in UTF-8. Controlla giorni, ordine, nomi, carichi, tempi e colonne delle settimane; correggi le righe mancanti, poi spunta la conferma e salva. Il riconoscimento locale può confondere riflessi, abbreviazioni, scrittura a mano o tabelle complesse. Una riga mancante non sempre viene segnalata. Confronta tutto con l'originale.
 - **Corsa GPS**: consenti la posizione se vuoi misurare la distanza e tieni l'app visibile. Prova anche la bici o l'inserimento manuale. Se il telefono sospende l'app, al rientro sono disponibili gli ultimi totali salvati localmente, non i chilometri percorsi senza segnale o con l'app chiusa. Il salvataggio non sostituisce un tracciamento GPS nativo a schermo bloccato. Non viene conservata una mappa delle posizioni.
-- **Chiedi a TESAURON** dalla Home o **?** durante una seduta. Prova “Come importo una foto?” oppure “Come salvo una serie?”. È una guida offline con risposte e pulsanti predefiniti, senza connessione a ChatGPT.
 - La prima apertura richiede rete per i file dell'app e dello scanner. Prima di uscire senza connessione, riapri l'app una volta in modalità aereo e controlla che funzioni.
 
 ## Dati e privacy
@@ -35,7 +41,8 @@ Il diario è locale al dispositivo e al contesto di navigazione. Non ci sono acc
 
 Una riga per esercizio, una colonna per ogni gruppo di settimane. Non impostare un ciclo se la scheda è identica ogni settimana. Verifica le note della scheda e controlla la seduta prima di iniziare.
 
-## Contenuto della cartella pubblica
+
+## File per la pubblicazione
 
 - NOTICE.txt
 - README.md
@@ -48,6 +55,8 @@ Una riga per esercizio, una colonna per ogni gruppo di settimane. Non impostare 
 - sw.js
 - tesseract-core-lstm.wasm.js
 - tesseract.min.js
+- training.webp
+- tutorials.js
 - worker.min.js
 
-Versione 1.3.0. App statica senza compilazione. Mantieni i nomi dei file e i percorsi relativi. Per le prossime pubblicazioni cambia in modo coerente la versione del service worker e i riferimenti nell'HTML. Licenze dei componenti di lettura immagini: NOTICE.txt.
+Versione 1.3.1. App statica senza compilazione. Mantieni i nomi dei file e i percorsi relativi. Per le prossime pubblicazioni cambia in modo coerente la versione del service worker e i riferimenti nell'HTML. Licenze dei componenti di lettura immagini: NOTICE.txt.

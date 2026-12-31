@@ -1,4 +1,4 @@
-TESAURON 1.3 Beta — componenti di terzi / third party notices
+TESAURON 1.3.1 Beta — componenti di terzi / third party notices
 The bundled client-side OCR stack includes:
 - Tesseract.js 6.0.1 (https://github.com/naptha/tesseract.js), Apache License 2.0
   tesseract.min.js and worker.min.js, redistribution notices below.
@@ -442,3 +442,6 @@ SOFTWARE.
    See the License for the specific language governing permissions and
    limitations under the License.
 
+
+
+TESAURON 1.3.1 Beta: training.webp is an illustrative generated asset; tutorials.js contains original, silent animated exercise diagrams.

@@ -1,7 +1,7 @@
 // Ordine delle colonne: italiano, inglese, tedesco.
 const strings = {
   "repeatSession":["Ripeti allenamento","Repeat workout","Training wiederholen"],
-  "betaLead":["Prova la beta 1.3","Try the 1.3 beta","Beta 1.3 testen"],
+  "betaLead":["Prova la beta 1.3.1","Try the 1.3.1 beta","Beta 1.3.1 testen"],
   "firstTry":["Aggiungi un esercizio, inserisci carico e ripetizioni, spunta la serie e premi Termina. Controlla lo Storico, poi lascia un feedback.","Try one set: add an exercise, enter weight and reps, check ✓, then tap Finish. Review it in History and leave feedback.","Teste einen Satz: Übung hinzufügen, Gewicht und Wiederholungen eintragen, abhaken ✓ und beenden. Im Verlauf nachsehen und Feedback geben."],
   "testInvite":["Ti va di provare TESAURON? È il diario gratuito che sto creando per la palestra. Dopo due allenamenti, tocca Feedback e scrivimi qui qual è la prima cosa che cambieresti.", "Want to try TESAURON, the free workout log I’m building? After two workouts, tap Feedback and tell me in this chat what you’d change first.", "Magst du TESAURON testen? Das ist das kostenlose Trainingstagebuch, das ich gerade entwickle. Tippe nach zwei Trainings auf Feedback und schreib mir hier, was du als Erstes ändern würdest."],
   "exportNote":["Il backup contiene i dati salvati, non la bozza in corso. Tieni il file privato.","The backup includes saved data, not the current draft. Keep the file private.","Das Backup enthält gespeicherte Daten, nicht den laufenden Entwurf. Bewahre die Datei privat auf."],
@@ -478,7 +478,7 @@ function renderExercises() {
     s[k] = k === 'done' ? x.checked : Number(x.value);
     updateLive();
     saveDraft();
-    if(k==="done"&&x.checked&&db.settings.auto13&&x.dataset.e!==undefined&&!$("#timerDialog").open)plus13.rest(current[+x.dataset.e],true);
+    if(k==="done"&&x.checked&&plus13.afterSet131(+x.dataset.e,+x.dataset.s)&&db.settings.auto13&&x.dataset.e!==undefined&&!$("#timerDialog").open)plus13.rest(current[+x.dataset.e],true);
   });
   el.querySelectorAll('[data-addset]').forEach(b => b.onclick = () => {
     const sets = current[+b.dataset.addset].sets;
@@ -794,7 +794,7 @@ function feedbackText() {
     return '';
   }
   const stats=$('#includeStats').checked ? $('#statSummary').textContent : '';
-  return [brandName+' 1.3 Beta · '+t(feedbackTopic),body,stats].filter(Boolean).join('\n\n');
+  return [brandName+' 1.3.1 Beta · '+t(feedbackTopic),body,stats].filter(Boolean).join('\n\n');
 }
 async function copyText(box, text) {
   if (!text) return;
@@ -1129,7 +1129,7 @@ const option13=(v,label,sel)=>`<option value="${e(v)}" ${String(sel)===String(v)
 const info13=s=>`<p class="muted note13">${s}</p>`;
 const nav13=(name,body,back='home')=>{
   pop.close();go('view13');
-  window.scrollTo(0,0);view.innerHTML=`<div class="row between">${btn(back,'‹ '+t('back13'),'text-btn')}<small>TESAURON / 1.3</small></div><h1>${name}</h1>${body}`;
+  window.scrollTo(0,0);view.innerHTML=`<div class="row between">${btn(back,'‹ '+t('back13'),'text-btn')}<small>TESAURON / 1.3.1</small></div><h1>${name}</h1>${body}`;
 };
 const modal13=(title,body)=>{
   pop.innerHTML=`<div class="dialog-head"><h2>${title}</h2><button class="x" type="button" data-do13="close" aria-label="${t('close')}">×</button></div>${body}`;
@@ -1152,15 +1152,613 @@ function mon13(){
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 }
 const af13=()=>db.activities13||[];
-const programs13=()=>[
-  [A(32)+' · Full body',[[51,5,14,70,86],[61,6,23,71,87]]],
-  ['Full body · '+A(14),[[56,3,18,65,28,82],[52,2,12,72,25,90]]],
-  [A(15),[[50,4,14,70,87],[59,6,23,80,86]]],
-  [A(33)+' / '+A(34),[[0,18,11,25,34,43],[53,65,68,72,91,82]]],
-  ['Push / Pull / Legs',[[0,2,25,28,43],[18,11,17,34,35],[52,56,65,72,90]]],
-  [A(35),[[70,59,80,71],[72,56,79,60]]],
-  [A(16),[[94,96],[100],[99]]]
+
+// Small offline library, shared across all diaries. No remote lookup or analytics.
+catalog13.push(
+ [['Aperture delle braccia','Standing arm opens','Arme öffnen'],'shoulders',['Apri le braccia senza alzare le spalle. Torna con controllo.','Open your arms with shoulders down. Return slowly.','Öffne die Arme bei tiefen Schultern. Langsam zurück.']],
+ [['Estensioni a vuoto','Unloaded elbow extensions','Ellenbogenstrecken ohne Gewicht'],'triceps',['Gomiti vicini al busto, distendi senza slancio.','Keep elbows by the body and extend without swinging.','Ellbogen am Körper lassen und ohne Schwung strecken.']],
+ [['Marcia sul posto','March in place','Marschieren am Platz'],'cardio13',['Alterna i piedi con passi piccoli, a ritmo comodo.','Alternate small, comfortable steps.','Abwechselnd kleine, bequeme Schritte machen.']],
+ [['Passi laterali','Side steps','Seitwärtsschritte'],'cardio13',['Apri e richiudi di lato, poi cambia direzione. Non serve saltare.','Step out and back, then switch sides. No jump needed.','Zur Seite und zurück, dann Seite wechseln. Ohne Sprung.']]
+);
+const L131={
+ level:'Livello|Level|Niveau', all:'Tutti|All|Alle', choose:'Scegli livello|Choose level|Niveau wählen',
+ kit:'Attrezzatura|Equipment|Ausstattung',focus:'Obiettivo|Focus|Ziel',method:'Metodo|Method|Methode',
+ gym:'Palestra|Gym|Studio',out:'All’aperto|Outdoors|Draußen',home:'Casa|Home|Zu Hause',place:'Dove|Place|Ort',
+ bw:'Corpo libero|Bodyweight|Eigengewicht',wall:'Parete|Wall|Wand',db:'Manubri|Dumbbells|Kurzhanteln',band:'Elastico|Resistance band|Band',
+ bike:'Bici|Bike|Fahrrad',legs:'Gambe e glutei|Legs & glutes|Beine & Po',top:'Parte alta|Upper body|Oberkörper',core:'Addome|Core|Rumpf',arms:'Braccia|Arms|Arme',end:'Resistenza|Endurance|Ausdauer',whole:'Corpo intero|Full body|Ganzkörper',
+ levels:'Principiante|Beginner|Einsteiger','levels1':'Intermedio|Intermediate|Mittelstufe',levels2:'Avanzato|Advanced|Fortgeschritten',
+ m:'Multiserie|Straight sets|Mehrere Sätze',t:'Tri-set|Tri-set|Dreiersatz',d:'Stripping|Drop set|Dropsatz',p:'Piramidale|Pyramid|Pyramide',x:'Tabata|Tabata|Tabata',
+ minfo:'Completa le serie di un esercizio, recuperando fra una serie e la successiva, poi passa al seguente.|Finish the sets with rest between them before moving on.|Beende die Sätze mit Pausen, bevor du die Übung wechselst.',
+ tinfo:'Esegui i tre esercizi in ordine, uno dopo l’altro. Dopo il terzo recupera, poi riparti dal primo. Fai una pausa prima se ti serve.|Do three exercises in order. Rest after the third, then repeat. Pause earlier if you need to.|Drei Übungen nacheinander. Nach der dritten pausieren und die Runde wiederholen. Bei Bedarf vorher pausieren.',
+ dinfo:'Dove trovi Stripping, riduci il carico a ogni passaggio. Registra il peso reale per ciascuna riga. Recupera alla fine del blocco o prima se necessario.|For drop sets, reduce the load at each step. Log the actual weight in each row. Rest after the block or sooner if needed.|Beim Dropsatz pro Stufe das Gewicht senken. Jedes Gewicht eintragen. Danach oder bei Bedarf früher pausieren.',
+ pinfo:'Segui le ripetizioni dall’alto in basso. Se il movimento rimane controllato puoi aumentare gradualmente il carico quando calano le ripetizioni. Recupera tra le serie.|Follow reps from top to bottom. If form stays controlled, you can increase the load gradually as reps decrease. Rest between sets.|Wiederholungen von oben nach unten. Bei sauberer Ausführung kannst du das Gewicht bei weniger Wiederholungen schrittweise erhöhen. Zwischen den Sätzen pausieren.',
+ xinfo:'8 intervalli da 20 s di movimento e 10 s di pausa, compresa l’ultima. Alterna i due esercizi. È il formato Tabata, non uno sforzo massimale.|8 intervals with 20 s moving and 10 s rest, including the final rest. Alternate the two exercises. Tabata timing, not a maximal effort.|8 Intervalle mit 20 s Bewegung und 10 s Pause, auch am Ende. Wechsle beide Übungen ab. Tabata-Zeiten, keine Maximalbelastung.',
+ safe:'Prima riscaldati. Usa un ritmo e un carico gestibili, modifica le serie se serve e fermati se avverti dolore o malessere.|Warm up first. Keep pace and load manageable. Adapt the sets and stop if you feel pain or unwell.|Erst aufwärmen. Tempo und Gewicht anpassen. Bei Schmerzen oder Unwohlsein aufhören.',
+ even:'Negli esercizi alternati le ripetizioni sono totali, divise fra i due lati.|For alternating moves, the total is split between sides.|Bei abwechselnden Übungen die Wiederholungen auf beide Seiten verteilen.',
+ solo:'Seduta singola|Single session|Einheit',days:'sedute|sessions|Einheiten',during:'a seduta|per session|pro Einheit',
+ change:'Cambia proposta|Another suggestion|Anderer Vorschlag',today:'Scheda di oggi|Today’s pick|Heute für dich',quick:'Scegli la tua scheda|Find your workout|Training wählen',
+ discover:'Tutte le schede|All plans|Alle Vorlagen',preview:'Vedi scheda|View plan|Plan ansehen',discoverMore:'Esplora le schede|Explore plans|Vorlagen erkunden',
+ gear:'Filtri|Filters|Filter',clear:'Azzera filtri|Clear filters|Filter löschen',duration:'Tempo|Duration|Dauer',
+ likes:'Preferiti|Favorites|Favoriten',star:'Aggiungi ai preferiti|Add to favorites|Als Favorit merken',unstar:'Rimuovi dai preferiti|Remove from favorites|Aus Favoriten entfernen',
+ nomatch:'Nessuna scheda con questi filtri.|No matching plans.|Keine passenden Vorlagen.',empty:'Ancora nessun preferito. Tocca il cuore di una scheda per ritrovarla qui.|Tap the heart on any plan to find it here.|Tippe bei einem Plan auf das Herz, um ihn hier zu sehen.',
+ search:'Cerca per nome o esercizio|Find a plan or exercise|Plan oder Übung suchen',time:'Durata indicativa, escluse le pause extra e il riscaldamento.|Estimated time excluding extra rests and warm-up.|Richtwert ohne zusätzliche Pausen und Aufwärmen.',
+ seconds:'s',moreTime:'Qualsiasi durata|Any length|Beliebige Dauer',sort:'Tutte le durate|Any length|Alle Zeiten',
+ welcome:'Ciao|Hi|Hallo',unnamed:'Ti alleni oggi?|Training today?|Heute trainieren?',week:'Questa settimana|This week|Diese Woche',edit:'Modifica profilo|Edit profile|Profil bearbeiten',
+ details:'Dettagli della settimana|Weekly details|Wochendetails',weekGoal:'Obiettivo settimanale|Weekly goal|Wochenziel',todayWord:'Oggi|Today|Heute',next:'Prossima seduta|Up next|Nächste Einheit',last:'Ultima seduta|Last session|Letztes Training',
+ open:'Apri scheda|Open plan|Plan öffnen',draft:'In corso|In progress|In Bearbeitung',free:'Allenamento libero|Free workout|Freies Training',back:'Indietro|Back|Zurück',save:'Salva la scheda|Save plan|Plan speichern',saved:'Apri la scheda salvata|Open saved plan|Gespeicherten Plan öffnen',start:'Inizia seduta|Start session|Einheit starten',
+ pick:'Giorno|Day|Tag',warm:'Prima di iniziare|Before you start|Vor dem Start',tip:'Come si fa|How it works|So geht’s',clip:'Video tutorial|Video guide|Videoanleitung',
+ play:'Guarda il video|Watch tutorial|Video ansehen',motion:'Video animato · movimento indicativo|Animated video · movement overview|Animiertes Video · Bewegungsablauf',slow:'Rallentatore|Slow motion|Zeitlupe',normal:'Velocità normale|Normal speed|Normales Tempo',offline:'Video non disponibile. Riapri con Internet per scaricare i tutorial.|Video unavailable. Reopen online to load tutorials.|Video nicht verfügbar. Zum Laden online öffnen.',
+ walking:'Scegli un percorso libero e adatta il passo al fondo.|Choose a clear route and adjust your pace to the surface.|Wähle eine freie Strecke und passe das Tempo dem Untergrund an.',
+ bikecue:'Regola la bici prima della partenza. Pedala in modo fluido e guarda avanti.|Set up the bike first. Pedal smoothly and look ahead.|Rad vorher einstellen. Gleichmäßig treten und nach vorne schauen.',
+ bench:'Panca e manubri|Bench & dumbbells|Bank & Hanteln',pace:'Ritmo libero|At your pace|Eigenes Tempo',tog:'Pausa|Pause|Pause',work:'Lavoro|Work|Training',prep:'Preparati|Get ready|Bereit machen',again:'Ricomincia|Restart|Neu starten',round:'Giro|Round|Runde',remaining:'Tempo rimasto|Remaining|Restzeit',nextEx:'Poi|Next|Danach',finish:'Completato|Completed|Abgeschlossen',paused:'In pausa|Paused|Pausiert',block:'Blocco|Block|Block',step:'Riduci il carico|Reduce load|Gewicht senken',trio:'Tri-set · ordine|Tri-set · order|Dreiersatz · Reihenfolge',
+ sound:'Segnali sonori|Sound cues|Signaltöne',interrupt:'Il timer si mette in pausa se cambi schermata o blocchi il telefono.|The timer pauses if you leave this screen or lock your phone.|Beim Verlassen oder Sperren pausiert der Timer.',
+ stop:'Esci dal timer|Exit timer|Timer schließen',log:'Registra nel diario|Log in journal|Im Tagebuch speichern',stored:'Seduta registrata|Session saved|Training gespeichert',confirmReset:'Azzerare il timer e ricominciare?|Reset and restart?|Timer zurücksetzen und neu starten?',timer:'Avvia Tabata|Start Tabata|Tabata starten',
+ startTimer:'Avvia timer|Start timer|Timer starten',done:'Intervalli completati|Completed intervals|Geschaffte Intervalle',continue:'Riprendi|Resume|Fortsetzen',
+ only:'Ripeti da capo|Repeat|Wiederholen',source:'Apri la raccolta|Open collection|Vorlagen öffnen',ex:'esercizi|exercises|Übungen',goGPS:'Traccia con GPS|Record with GPS|Mit GPS aufnehmen',timeHelp:'Tempo in minuti. Nel diario, inserisci i secondi effettivi.|Duration in minutes. Enter actual seconds in your log.|Zeit in Minuten. Im Tagebuch die tatsächlichen Sekunden eintragen.',
+ rest:'Recupero|Rest|Pause',filterTitle:'Cosa vuoi allenare?|What to train?|Was trainieren?',movement:'Esercizi|Exercises|Übungen',sets:'Serie|Sets|Sätze',confirm:'Conferma|Confirm|Bestätigen',pace2:'Passaggi|Steps|Stufen',fewer:'Cambia filtri|Edit preferences|Auswahl ändern',best:'Preferite|Favorites|Favoriten',
+ searchDemo:'Cerca un video|Find a tutorial|Video suchen',pickLevel:'Scegli il livello|Choose a level|Stufe wählen',openToday:'Allenamento di oggi|Today’s workout|Training heute',
+ reset:'Rimuovi filtri|Reset filters|Filter zurücksetzen',kitList:'Occorrente|What you need|Ausrüstung',rDone:'giri|rounds|Runden',saveFailed:'Impossibile salvare. Esporta il diario.|Could not save. Export your journal.|Speichern fehlgeschlagen. Tagebuch exportieren.',
+ clockDone:'Tempo completato|Time complete|Zeit abgelaufen',daily:'Proposta del giorno|Daily pick|Tagesvorschlag'
+};
+const T131=k=>loc((L131[k]||k).split('|'));
+const levels131=['levels','levels1','levels2'],methods131=['m','t','d','p','x'],focus131=['whole','legs','top','arms','core','end'],kits131=['bw','wall','db','band','gym','out','bike'];
+const gear131=p=>T131(p.kit), focusName131=p=>T131(p.focus==='all'?'whole':p.focus);
+catalog13[7][0]=['Distensioni a terra con manubri','Dumbbell floor press','Kurzhantel-Floor-Press'];
+
+
+
+// 1.3.1 · IDs stable across translations. A day is a sequence of prescriptions.
+// [experience, minutes/day, kit, focus, method, it/en/de title, days]
+// t = three consecutive exercises/round, d = descending load, p = pyramid.
+const workouts131=[
+[0,20,'band','all','m','Primi passi · total body|Full body foundations|Ganzkörperstart','50 5 14 70 86/50 5 23 71 87'],
+[1,40,'gym','all','m','Total body in palestra|Gym full body|Ganzkörper im Studio','56 3 18 65 28 82/52 2 13 68 25 90'],
+[0,20,'bw','all','m','A casa, senza attrezzi|At home, no equipment|Zu Hause ohne Geräte','50 5 70 87 90/59 5 80 86 77'],
+[1,45,'gym','all','m','Parte alta e parte bassa|Upper and lower body|Ober- und Unterkörper','2 18 11 25 34 43/56 65 68 72 91 82'],
+[2,50,'gym','all','m','Spinta, tirata e gambe|Push, pull and legs|Push, Pull und Beine','0 2 25 28 43/18 11 13 34 35/52 56 65 72 90'],
+[1,30,'gym','legs','m','Glutei · due sedute|Glutes in two days|Po an zwei Tagen','70 59 80 90/72 56 79 65'],
+[0,20,'out','end','m','Camminata e bici|Walking and cycling|Gehen und Radfahren','94:1x15m/99:1x20m'],
+[0,10,'bw','legs','m','Gambe in dieci minuti|Legs in ten minutes|Beine in zehn Minuten','50:2x6 70 90'],
+[0,10,'wall','top','m','Parte alta al muro|Upper body at the wall|Oberkörper an der Wand','104:2x6 5:2x6 105:2x6'],
+[0,15,'bw','core','m','Addome e controllo|Core control|Rumpfkontrolle','86 70 87 89'],
+[0,25,'gym','all','m','Prime macchine|First gym machines|Erste Geräte','56:2x8 3 13 65 91'],
+[0,20,'gym','top','m','Schiena e petto|Back and chest|Rücken und Brust','13 3 18 10'],
+[0,25,'gym','legs','m','Gambe alle macchine|Lower body machines|Beine an Geräten','56 65 68 79 91'],
+[0,15,'band','top','m','Elastico · braccia e dorso|Band arms and back|Band für Arme und Rücken','14 38 23'],
+[0,12,'db','top','m','I primi manubri|First dumbbell session|Erste Hantelrunde','34 28 35'],
+[0,20,'bike','end','m','Bici · prima uscita|First ride|Erste Radtour','99:1x20m'],
+[0,15,'out','end','m','Passeggiata breve|Short walk|Kurzer Spaziergang','94:1x15m'],
+[0,15,'gym','end','m','Cardio da seduti|Seated cardio|Rad im Sitzen','100:1x15m'],
+[0,4,'bw','end','x','Tabata · senza salti|Tabata · no jumps|Tabata ohne Sprünge','106 107'],
+[1,15,'bw','all','m','Pausa attiva|Active break|Aktive Pause','50:2x10 4:2x6 70:2x10 86:2x8'],
+[1,25,'db','all','m','Un paio di manubri|A pair of dumbbells|Zwei Kurzhanteln','52 7 34 28 35'],
+[1,25,'band','all','m','Full body con elastico|Full body with a band|Ganzkörper mit Band','81 14 38 71 23'],
+[1,20,'bw','legs','m','Glutei e gambe a casa|Legs and glutes at home|Beine und Po zu Hause','50 59 70 80'],
+[1,20,'gym','arms','m','Braccia ai cavi|Cable arms|Arme am Kabelzug','37 43 34 35'],
+[1,30,'gym','top','p','Piramide · petto e dorso|Chest and back pyramid|Pyramide für Brust und Rücken','3:p 13:p 18 10'],
+[1,15,'bw','core','t','Tri-set · addome|Core tri-set|Dreiersatz für den Rumpf','86:t 87:t 70:t'],
+[1,30,'gym','legs','m','Gambe e polpacci|Legs and calves|Beine und Waden','56 65 68 90 91'],
+[1,20,'out','end','m','Corsa e camminata|Run and walk|Laufen und Gehen','94:1x5m 95:1x10m 94:1x5m'],
+[1,30,'bike','end','m','Bici · giro continuo|Steady ride|Radtour am Stück','99:1x30m'],
+[1,4,'bw','end','x','Tabata · squat e passi|Tabata · squats and steps|Tabata mit Squats und Schritten','50 107'],
+[1,12,'gym','end','m','Cyclette rapida|Quick indoor ride|Kurzes Radtraining','100:1x12m'],
+[2,35,'gym','all','m','Tre giorni alle macchine|Three machine days|Drei Tage an Geräten','56 3 13 65 82/18 25 68 79 91/13 10 56 43 65'],
+[2,45,'gym','top','p','Piramidale · spinta|Push pyramid|Drückpyramide','3:p 2 25:p 28 43'],
+[2,30,'gym','arms','d','Stripping · braccia|Arm drop sets|Dropsätze für die Arme','34 43:d 35 37:d'],
+[2,35,'gym','legs','d','Stripping · gambe|Leg drop sets|Dropsätze für die Beine','56 65 68:d 91'],
+[2,35,'db','all','t','Tri-set con manubri|Dumbbell tri-sets|Kurzhantel-Dreiersätze','52:t 7:t 11:t 24:t 34:t 28:t'],
+[2,25,'bw','core','t','Core in due tri-set|Two core tri-sets|Zwei Rumpf-Dreiersätze','86:t 87:t 70:t 82:t 89:t 80:t'],
+[2,55,'gym','all','m','Quattro giorni in palestra|Four days at the gym|Vier Tage im Studio','0 18 2 13 28 43/52 56 65 72 91 86/3 11 25 10 34 35/56 68 65 79 90 82'],
+[2,30,'bw','all','m','Corpo libero · A e B|Bodyweight A and B|Eigengewicht A und B','50 4 59 70 86/62 4 87 80 90'],
+[2,40,'gym','legs','p','Piramide · gambe e glutei|Legs and glutes pyramid|Pyramide für Beine und Po','56:p 72:p 65 68 79'],
+[2,30,'band','all','t','Tri-set con elastico|Band tri-sets|Dreiersätze mit Band','81:t 14:t 71:t 38:t 23:t 70:t'],
+[2,35,'out','end','m','Corsa continua|Steady run|Dauerlauf','94:1x5m 95:1x25m 94:1x5m'],
+[2,50,'bike','end','m','Bici · giro lungo|Long ride|Längere Radtour','99:1x50m'],
+[2,4,'bw','end','x','Tabata · corpo libero|Tabata · bodyweight|Tabata mit Eigengewicht','50 4'],
+[2,15,'db','arms','p','Piramide con manubri|Dumbbell pyramid|Kurzhantelpyramide','34:p 35:p'],
+[0,25,'gym','legs','m','Gambe e glutei · primi 3 giorni|Legs and glutes · first 3 days|Beine und Po · Einstieg','56 70 65 91/13 3 18 86/50 68 79 70'],
+[1,35,'gym','legs','m','Glutei e dorso · A/B/C|Glutes and back · A/B/C|Po und Rücken · A/B/C','52 72 65 79 91/13 2 18 28 34/56 59 70 68 90'],
+[2,50,'gym','legs','p','Gambe e glutei · tre giorni|Lower body focus · three days|Beinfokus · drei Tage','56:p 72 65 79 91/2 13 25 18 43/52 65 68 72 90']
+].map(([level,min,kit,focus,method,title,raw],id)=>({level,min,kit,focus,method,title:title.split('|'),id,days:raw.split('/').map(s=>s.split(' ').map(str=>{let [x,k]=str.split(':');return {x:+x,k:k||(method==='x'?'x':'m')}}))}));
+
+
+
+// Templates are intentionally distinct. “/” changes session; spaces separate movements.
+// Existing cards remain at their original indices for previously opened shortcuts.
+const sets131=[
+ '2x6 2x6 2x10 2x10 2x6/2x8 2x6 2x10 2x12 2x6',
+ '3x10 3x8 3x10 3x12 2x12 2x10/3x8 3x10 3x10 3x12 2x10 3x12',
+ '2x10 2x6 2x10 2x6 2x12/2x6 2x8 2x10 2x8 2x12',
+ '3x8 3x10 3x8 3x10 3x12 3x12/3x10 3x12 3x10 3x10 3x15 2x12',
+ '4x6 3x8 3x8 3x12 3x12/4x8 3x10 3x10 3x10 2x12/4x8 3x10 3x12 3x10 4x12',
+ '3x12 3x10 3x12 3x15/3x10 3x8 3x15 3x10',
+ '1x15m/1x20m','2x6 2x10 2x12','2x6 2x6 2x10','2x6 2x10 2x6 2x10',
+ '2x10 2x8 2x10 2x10 2x12','2x10 2x8 2x8 1x12','2x10 2x8 2x10 2x12 2x12','2x10 2x12 2x8','2x8 2x10 1x10',
+ '1x20m','1x15m','1x15m','x x','2x10 2x6 2x12 2x8',
+ '3x10 3x10 3x10 2x12 2x10','3x12 3x10 3x12 3x12 2x12','3x12 3x10 3x15 3x12','3x10 3x12 2x10 2x12','p p 3x10 2x12',
+ 't t t','3x10 3x10 3x12 3x15 2x12','1x5m 1x10m 1x5m','1x30m','x x','1x12m',
+ '4x8 3x10 3x8 3x10 3x12/4x8 3x8 3x12 3x15 3x12/4x8 3x12 3x10 3x10 3x12',
+ 'p 3x8 p 3x12 3x10','3x10 d 3x8 d','4x8 3x10 d 3x15','t t t t t t','t t t t t t',
+ '4x6 4x8 3x10 3x10 3x12 3x10/4x8 3x10 3x12 4x8 4x12 3x10/4x8 4x10 3x8 3x12 3x10 3x12/4x10 3x12 3x10 3x15 4x12 3x12',
+ '4x12 4x8 3x12 3x15 3x10/3x10 4x10 3x12 3x15 4x12','p p 3x10 3x12 3x15','t t t t t t','1x5m 1x25m 1x5m','1x50m','x x','p p',
+ '2x8 2x10 2x10 2x12/2x8 2x10 2x8 2x6/2x10 2x8 2x12 2x10',
+ '3x10 3x8 3x12 3x12 3x10/3x10 3x8 3x10 2x12 2x10/3x8 3x10 3x12 3x12 3x15',
+ 'p 3x10 3x12 3x15 3x10/4x8 3x10 3x10 3x12 3x10/4x8 3x12 d 3x12 3x15'
 ];
+workouts131.forEach(p=>{
+ const rx=sets131[p.id].split('/');
+ if(rx.length!==p.days.length)throw Error('Missing day '+p.id);
+ p.days.forEach((day,i)=>{
+   const sets=rx[i].split(' ');
+   if(sets.length!==day.length)throw Error('Missing series '+p.id);
+   day.forEach((r,j)=>{
+     r.k=sets[j];r.ord=j;
+     r.rest=r.k==='t'?j%3===2?90:0:r.k==='x'?10:r.k==='d'||r.k.includes('m')?0:
+         r.k==='p'?105:[0,2,3,4,50,52,56,59,62,72].includes(r.x)?[75,90,120][p.level]:
+         [86,87,89,82,104,105].includes(r.x)?[40,45,60][p.level]:[50,60,75][p.level];
+   })
+ });
+ p.place=p.kit==='gym'?'gym':['bike','out'].includes(p.kit)?'out':'home';
+ p.pic=p.kit==='bike'||p.days[0][0].x===100?3:p.place==='out'?2:p.kit==='gym'||p.kit==='db'&&p.focus!=='legs'?0:1;
+ if([0,5,7,9,10,12,22,25,26,34,36,39,45,46,47].includes(p.id))p.pic=1;
+ p.rank=[38,3,4,32,1,24,11,13,23,20,10,0,35,37,8,2].includes(p.id)?'men':[45,46,47,5,39,12,7,22,34,26,9,21,36,40,25,19].includes(p.id)?'women':'both';
+});
+Object.assign(L131,{
+ audience:'Percorso|Collection|Auswahl',both:'Tutte|All|Alle',women:'Donna|Women|Frauen',men:'Uomo|Men|Männer',
+ whole:'Corpo intero|Full body|Ganzkörper',all131:'Schede|Plans|Pläne',duration131:'Per seduta|Per session|Pro Einheit',zero131:'Durata indicativa, escluso il riscaldamento.|Estimated time, excluding warm-up.|Ungefähre Dauer ohne Aufwärmen.',
+ legs:'Gambe e glutei|Legs & glutes|Beine & Po',slogan131:'Ogni serie porta|Every set bears|Jeder Satz trägt',sign131:'la tua firma.|your signature.|deine Handschrift.',
+ again131:'Un’altra scheda|Another workout|Anderer Plan',idea131:'Scegli per oggi|Pick for today|Für heute wählen',tabs131:'Schede|Plans|Pläne',guide131:'Illustrativo · 2 ripetizioni in ciclo|Animated demo · on loop|Animierte Demo · Schleife', 
+ plain131:'Scheda modificabile|Editable plan|Anpassbarer Plan',aerobic131:'Cardio|Cardio|Ausdauer',per131:'per lato|per side|je Seite',rpm131:'Modifica le serie durante la seduta. Registra solo quelle completate.|Edit the sets as you go. Log only completed sets.|Passe die Sätze an und speichere nur die abgeschlossenen.',
+ brief131:'Procedi un esercizio alla volta. I numeri sono una traccia modificabile, non un test.|Take one move at a time. The numbers are editable suggestions, not a test.|Eine Übung nach der anderen. Die Zahlen sind anpassbare Beispiele, kein Test.',
+ adv131:'Ultima volta|Last time|Zuletzt',before131:'Prima seduta|First session|Erstes Training',adapt131:'Prima seduta con questo esercizio? Scegli tu il carico: 0 per il corpo libero.|Choose your own load: 0 for bodyweight.|Gewicht selbst auswählen: 0 für Eigengewicht.',triorows:'In ordine|In order|Reihenfolge',freeMinute:'Cardio a tempo|Timed cardio|Cardio nach Zeit',
+ tutorial131:'Video tutorial|Video guide|Videoanleitung',repeat131:'Rivedi|Replay|Wiederholen',slower131:'Velocità|Speed|Tempo',diagram131:'Animazione indicativa, non una ripresa dal vivo.|Illustration, not live footage.|Schematische Bewegung, keine Realaufnahme.',
+ keep131:'Riparti dalla seduta aperta o salvala prima di usare Tabata.|Save or finish your current workout before Tabata.|Offene Einheit vor dem Tabata abschließen.',session131:'Sessione|Session|Training',appTime:'Ora|Now|Jetzt',glutes131:'Gambe e glutei · A/B/C|Legs & glutes · A/B/C|Beine und Po · A/B/C',
+ againDay131:'Prossima seduta|Up next|Als Nächstes',dayIntro131:'Giorno|Day|Tag',dayList131:'Sedute|Sessions|Einheiten',single131:'Allenamento|Workout|Training',pushLoad131:'Carico iniziale|Initial load|Ausgangsgewicht',more131:'Cambia proposta|Another plan|Vorschlag ändern',total131:'Totale|Total|Gesamt',filter131:'Filtri|Filters|Filter',exit131:'Chiudi il timer? I giri non salvati andranno persi.|Exit the timer? Unsaved rounds will be lost.|Timer beenden? Ungespeicherte Runden gehen verloren.',
+ tap131:'Spunta la serie appena finita. Puoi cambiare carico e ripetizioni.|Tick each finished set. You can change reps and load.|Hake jeden fertigen Satz ab. Gewicht und Wiederholungen sind anpassbar.',
+ tempo131:'Mantieni un ritmo comodo. Se necessario, metti in pausa.|Keep a comfortable pace and pause when needed.|Wähle ein angenehmes Tempo und pausiere bei Bedarf.',
+ easy131:'Facile|Easy|Leicht',int131:'Intermedio|Intermediate|Mittel',hard131:'Avanzato|Advanced|Fortgeschritten',
+ trioMove131:'Prossimo esercizio|Next movement|Nächste Übung',combo131:'Giro|Round|Runde',reduce131:'Riduci|Reduce|Senken',block131:'Blocco|Block|Block',boot131:'Le schede non richiedono un profilo. Seleziona un livello per iniziare.|Choose a level to start. No account needed.|Zum Start eine Stufe wählen. Kein Konto nötig.',
+ beforeTab:'Preparati|Get ready|Bereit machen',workTab:'Lavoro|Work|Training',restTab:'Recupero|Rest|Pause',nextTab:'Poi|Next|Danach',stopTab:'Esci|Exit|Beenden',playTab:'Avvia|Start|Starten',pauseTab:'Pausa|Pause|Pause',goTab:'Riprendi|Resume|Fortsetzen',
+ againTab:'Ricomincia|Reset|Neu starten',doneTab:'Tabata completato|Tabata complete|Tabata geschafft',saveTab:'Salva nello storico|Save to history|Im Verlauf speichern',askTab:'Azzerare il timer?|Reset the timer?|Timer zurücksetzen?',tabHelp:'Lascia aperta la schermata. Il timer va in pausa quando cambi app o blocchi il telefono.|Keep this screen open. Switching apps or locking pauses the timer.|Beim Appwechsel oder Sperren pausiert der Timer.',
+ tabAudio:'Segnali sonori|Sound cues|Signaltöne',roundTab:'Intervallo|Interval|Intervall',tabataInfo:'8 intervalli · 20 s di lavoro e 10 s di pausa. Alterna i due esercizi. Ritmo a scelta, nessuno sforzo massimale richiesto.|8 intervals · 20 s work and 10 s rest. Alternate both movements at your own pace. No maximal effort required.|8 Intervalle · 20 s Bewegung, 10 s Pause. Abwechseln im eigenen Tempo. Keine Maximalbelastung nötig.',
+ guided131:'Segui il giro|Follow the round|Runde starten',trioEnd:'Giro completato|Round complete|Runde fertig',set131:'Serie|Set|Satz',step131:'Passaggio|Step|Stufe',muscle131:'Parte alta|Upper body|Oberkörper',prio131:'In evidenza|Featured|Im Fokus',
+ detail131:'La settimana|This week|Diese Woche',prefs131:'Salva sulla Home|Use on home|Für Startseite speichern',blank131:'Nessuna proposta con questi filtri.|No matching suggestions.|Keine Treffer.',readyNow131:'Scheda del giorno|Today’s plan|Heute für dich',lock131:'Carichi e ripetizioni restano modificabili.|Adjust weights and reps as needed.|Gewichte und Wiederholungen sind anpassbar.',
+})
+const paths131=['both','women','men'];
+const sexUI131=(v,key)=>`<div role="group" class="paths131" aria-label="${T131('audience')}">${paths131.map(k=>`<button type="button" aria-pressed="${v===k}" data-do13="${key}" data-val13="${k}">${T131(k)}</button>`).join('')}</div>`;
+const audience131=()=>paths131.includes(profile().line131)?profile().line131:'both';
+actions.path131=value=>{if(paths131.includes(value))commit13(()=>profile().line131=value)};
+actions.listPath131=(v,b)=>{filters131.path=v; b.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));paintBrowse131()};
+const prefer131=(p,path)=>p.rank===path&&path!=='both'?(p.id>=45?4:p.focus==='legs'||p.focus==='top'?3:1):0;
+function matchesPath131(p,path){return !path||path==='both'||p.rank===path||p.rank==='both'}
+
+
+let filters131=null,back131='home',lastCard131=0,visibleWorkout131=null,choice131=0,previewIndex131=0,libraryY131=0;
+function prefs131(){
+ const z=profile(),ok=(v,a,d)=>a.includes(v)?v:d;
+ return {path:audience131(),level:ok(z.level131,[0,1,2],0),kit:ok(z.gear131,kits131,''),place:ok(z.place131,['gym','home','out'],({14:'gym',15:'home',16:'out'})[z.interest13]||''),min:ok(z.min131,[10,15,20,30,45,60],0),focus:ok(z.focus131,focus131,''),method:ok(z.method131,methods131,''),q:'',likes:false}
+}
+function verifyPrefs131(f){
+ return {level131:f.level,gear131:f.kit,place131:f.place,min131:f.min,focus131:f.focus,method131:f.method}
+}
+function filter131(f){
+ const q=clean13(f.q||'').trim();
+ return workouts131.filter(p=>{
+  const match=(!f.place||f.place===p.place||f.place==='gym'&&['db','bw','band','wall'].includes(p.kit));
+  return matchesPath131(p,f.path)&&match&&(f.level==null||p.level===f.level)&&(!f.min||p.min<=f.min)&&(!f.kit||p.kit===f.kit)&&(!f.focus||(p.focus==='all'?'whole':p.focus)===f.focus)&&(!f.method||p.method===f.method)&&(!f.likes||fav131(p.id))&&(!q||clean13([loc(p.title),focusName131(p),gear131(p),T131(p.method),...p.days.flat().map(r=>loc(catalog13[r.x][0]))].join(' ')).includes(q));
+ })
+}
+function stable131(){return Array.isArray(profile().stars131)?profile().stars131.filter(k=>Number.isInteger(k)&&workouts131[k]):[]}
+const fav131=k=>stable131().includes(+k);
+const icon131=(code,fill=false)=>`<svg width="20" height="20" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="${code}"/></svg>`;
+const icons131={heart:'M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 1 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z',clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',swap:'M20 5v5h-5M4 19v-5h5M5 10a7.5 7.5 0 0 1 13-4l2 4M19 14a7.5 7.5 0 0 1-13 4l-2-4',arrow:'M3 12h17m-7-7 7 7-7 7',play:'M8 5v14l11-7z',sliders:'M3 6h4m4 0h10M3 18h10m4 0h4M7 3v6m10 6v6',ok:'m5 12 4 4L19 6',right:'m9 6 6 6-6 6',bolt:'M14 2 4 14h6l-1 8 11-13h-7z',clock2:'M8 2h8m-4 0v3m6 2 2-2m-8 5v4l3 1M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0'};
+const pic131=p=>`<i aria-hidden="true" class="photo131 pic${typeof p==='number'?p:p.pic}"></i>`;
+function star131(i){
+ const marked=fav131(i),label=T131(marked?'unstar':'star')+' · '+loc(workouts131[i].title);
+ return `<button type="button" class="heart131" aria-label="${e(label)}" aria-pressed="${marked}" data-do13="like131" data-val13="${i}">${icon131(icons131.heart,marked)}</button>`
+}
+actions.like131=(i,b)=>{
+ const first=fav131(+i);
+ if(!commit13(()=>profile().stars131=first?stable131().filter(n=>n!==+i):stable131().concat(+i)))return;
+ if($('#list131')&&$('#list131').isConnected&&view.classList.contains('active')&&filters131?.likes)paintBrowse131();
+ else if(b.isConnected){b.outerHTML=star131(+i)}
+};
+function spec131(p,r){
+ const k=r.k;
+ if(k==='x')return '4x20 s';
+ if(k==='p')return p.id===44?'12-10-8':p.id===24?'12-10-8-10':p.id===47?'12-10-8-6':'12-10-8-10-12';
+ if(k==='d')return p.focus==='legs'?'10-8-6':'10-8-8';
+ if(k.includes('x'))return k.replace('m',' min');
+ if(k==='t')return (p.level===2?'3':'2')+'x'+(p.id===35||p.id===40?[8,10,12][r.ord%3]:p.id===36?[10,8,12][r.ord%3]:[8,6,12][r.ord%3]);
+ throw Error('Missing target '+p.id)
+}
+function dose131(p,r){
+ const val=spec131(p,r);
+ return val.includes('-')?val.replaceAll('-',' · '):val.replace('x',' × ')
+}
+const eq131=key=>T131(key);
+function rest131(p,r){return r.rest}
+function tech131(p){
+ return (p.method==='m'&&p.focus==='end')?T131('timeHelp'):p.method==='x'?T131('tabataInfo'):T131(p.method+'info')
+}
+const tag131=p=>p.method==='m'&&p.focus==='end'?T131('aerobic131'):T131(p.method);
+function preset131(p){
+ const raw=p.days.map((block,i)=>t('day13')+' '+String.fromCharCode(i+65)+'\n'+block.map(r=>{
+  let spec=spec131(p,r);
+  if(r.k==='p'||r.k==='d')spec=spec.split('-').length+'x'+spec;
+  return loc(catalog13[r.x][0])+' | '+spec
+ }).join('\n')).join('\n\n');
+ const cycle13=parse13(raw);
+ cycle13.days.forEach((day,i)=>day.rows.forEach((row,j)=>row.rest=rest131(p,p.days[i][j])));
+ if(!valid13(cycle13)||cycle13.ignored.length||cycle13.days.length!==p.days.length||cycle13.days.some((d,i)=>d.rows.length!==p.days[i].length))throw Error('Preset: '+p.id);
+ return {name:loc(p.title),preset131:p.id,exercises:[],cycle13}
+}
+function matching131(plan){
+ if(!Number.isInteger(plan.preset131))return null;
+ const p=workouts131[plan.preset131];
+ if(!p||!plan.cycle13||p.days.length!==plan.cycle13.days.length)return null;
+ // Only apply choreography to unchanged templates. Imported text is never executable.
+ return p.days.every((d,i)=>d.length===plan.cycle13.days[i].rows.length&&d.every((r,j)=>{
+  let w=plan.cycle13.days[i].rows[j];return catalog13[r.x][0].includes(w.name)&&w.targets.length===1&&w.targets[0]===((r.k==='p'||r.k==='d')?spec131(p,r).split('-').length+'x':'')+spec131(p,r)
+ }))?p:null
+}
+function buildSession131(p,d){
+ return p.days[d].map((r,j)=>{
+   const [names,,cue]=catalog13[r.x],spec=spec131(p,r),a=exercise13(loc(names),spec,rest131(p,r));
+   a.guide13=loc(cue);a.movie131=r.x;
+   if(r.k==='p'||r.k==='d'){
+     a.sets=spec.split('-').map(x=>({weight:0,reps:+x,done:false}));a.target13=T131(r.k)+' · '+dose131(p,r);
+     a.style131=r.k;
+   }
+   if(r.k==='t'){a.style131='t';a.trio131=Math.floor(j/3);a.pos131=j%3;a.rest13=j%3===2?90:0}
+   if(!a.style131)a.style131='m';if(r.k==='x'){a.style131='x';a.tab131=p.id}
+   return a
+ })
+}
+const title131=p=>e(loc(p.title));
+const sample131=(p,i=0)=>p.days[i].map(r=>loc(catalog13[r.x][0])).join(' · ');
+const time131=p=>`${p.min===4?'':'~'}${p.min} min`;
+const day131=(p,d)=>p.days.length===1?T131('solo'):t('day13')+' '+String.fromCharCode(65+d);
+const meta131=p=>`${time131(p)} · ${p.days.length>1?p.days.length+' '+T131('days'):focusName131(p)} · ${gear131(p)}`;
+const photo131=(p,cls='')=>`<span class="img131 ${cls}">${pic131(p)}</span>`;
+const filterKeys131=['level','place','min','kit','focus','method'];
+const filterVals131=(key,all=true)=>{
+ const options=key==='level'?levels131.map((n,i)=>[i,T131(n)]):key==='min'?[10,15,20,30,45,60].map(m=>[m,'≤ '+m+' min']):(key==='place'?['gym','home','out']:key==='focus'?focus131:key==='kit'?kits131:methods131).map(k=>[k,T131(k)]);
+ if(key==='min'&&filters131?.min&&!options.some(([m])=>m===filters131.min))options.push([filters131.min,'≤ '+filters131.min+' min']);
+ if(all)options.unshift(['',T131('all')]);return options
+};
+const filter131Field=(k,f,all=true)=>`<label class="picker131"><span>${T131(k==='min'?'duration':k)}</span><select id="p131_${k}">${filterVals131(k,all).map(([v,n])=>option13(v,n,f[k]??'')).join('')}</select></label>`;
+const levelsUI131=(n,key,all=false)=>`<div role="group" aria-label="${T131('level')}" class="levels131">${filterVals131('level',all).map(([i,v])=>`<button type="button" data-do13="${key}" data-val13="${i}" aria-pressed="${String(n??'')===String(i)}">${v}</button>`).join('')}</div>`;
+const normalize131=(k,v)=>k==='level'||k==='min'?v===''?null:+v:v;
+const isStar131=i=>fav131(i)?1:0;
+function sort131(list,path=filters131?.path||audience131()){
+ const interest=profile().interest13;
+ return list.sort((a,b)=>prefer131(b,path)-prefer131(a,path)||isStar131(b.id)-isStar131(a.id)||(+(interest===14&&b.kit==='gym'||interest===15&&b.place==='home'||interest===16&&b.focus==='end')- +(interest===14&&a.kit==='gym'||interest===15&&a.place==='home'||interest===16&&a.focus==='end'))||a.id-b.id)
+}
+function browse131(back='home',keep=false,likes=false){
+ if(!keep){filters131={...prefs131(),level:null,path:'both',place:'',kit:'',min:0,method:'',focus:'',likes};libraryY131=0;back131=back}
+ const f=filters131;
+ nav13(A(24),`<div class="collection131">
+  ${sexUI131(f.path,'listPath131')}<div id="levels131">${levelsUI131(f.level,'filterLevel131',true)}</div>
+  <div class="search131"><input id="lookup131" type="search" value="${e(f.q)}" placeholder="${T131('search')}" aria-label="${T131('search')}" maxlength="90"><button class="heart131 favonly131" data-do13="only131" aria-pressed="${f.likes}" aria-label="${T131('likes')}">${icon131(icons131.heart,f.likes)}</button></div>
+  <div class="grid131">${['place','min'].map(k=>filter131Field(k,f)).join('')}</div>
+  <details class="filter131" ${f.open?'open':''}><summary>${icon131(icons131.sliders)} ${T131('gear')} <span id="extra131"></span></summary><div class="grid131">${['kit','focus','method'].map(k=>filter131Field(k,f)).join('')}</div></details>
+  <div class="row between summary131"><b role="status" id="results131"></b>${btn('reset131',T131('reset'),'text-btn')}</div>
+  <div id="list131"></div>${info13(A(27)+' '+T131('time'))}</div>`,back131);
+ const input=$('#lookup131');
+ input.oninput=()=>{f.q=input.value;paintBrowse131()};
+ for(const k of filterKeys131.slice(1))$('#p131_'+k).onchange=ev=>{f[k]=normalize131(k,ev.target.value);paintBrowse131()};
+ $('.filter131').ontoggle=ev=>{f.open=ev.target.open};
+ paintBrowse131();window.scrollTo(0,libraryY131)
+}
+function paintBrowse131(){
+ const f=filters131, hits=sort131(filter131(f));
+ $('#extra131').textContent=['focus','kit','method'].filter(k=>f[k]).map(k=>T131(f[k])).join(' · ');
+ $('#results131').textContent=hits.length+' / '+workouts131.length+' '+A(24).toLowerCase();
+ $('#list131').innerHTML=hits.map(p=>`<article class="result131">
+   <button class="resultMain131" data-do13="collection131" data-val13="${p.id}">${photo131(p)}<span><small>${T131(levels131[p.level])} · ${tag131(p)}</small><b>${title131(p)}</b><span>${meta131(p)}</span></span></button>${star131(p.id)}</article>`).join('')||`<div class="panel">${f.likes&&!stable131().length?T131('empty'):T131('nomatch')}${btn('reset131',T131('discover'),'outline wide')}</div>`;
+}
+actions.reset131=()=>browse131(back131);
+actions.only131=()=>{filters131.likes=!filters131.likes;let h=$('.favonly131');h.setAttribute('aria-pressed',String(filters131.likes));h.innerHTML=icon131(icons131.heart,filters131.likes);paintBrowse131()};
+actions.filterLevel131=(v,b)=>{
+ filters131.level=normalize131('level',v);
+ b.parentElement.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+ paintBrowse131();
+};
+actions.collection131=i=>{libraryY131=scrollY;preview131(workouts131[+i],'return131')};
+actions.ready=(v,b)=>browse131(b?.closest('#program13')?'plans':'home');
+actions.return131=()=>filters131?browse131(back131,true):actions.ready();
+actions.saved131=()=>browse131('home',false,true);
+actions.usePreset=n=>preview131(workouts131[+n],'home');
+function preview131(p,back='home',plan=null,d=0){
+ if(!p)return;
+ visibleWorkout131=p;previewIndex131=d;
+ const pinned=plan||db.plans.find(s=>s.preset131===p.id&&matching131(s));
+ const base=plan||preset131(p);selected13=base;temp13=!plan;
+ const name=e(base.name),multi=p.days.length>1;
+ nav13(name,`<div class="preview131">
+ <div class="cover131">${pic131(p)}<div><small>${T131(levels131[p.level])}</small><h2>${p.method==='x'?'20 / 10 × 8':focusName131(p)}</h2><p>${time131(p)}${multi?' '+T131('during'):''} · ${gear131(p)}</p></div>${star131(p.id)}</div>
+ <div id="dayPick13" class="tabs13"></div><div id="demoRows131"></div>
+ <details class="know131"><summary>${T131('warm')}</summary>${info13(A(30)+' '+T131('safe')+' '+A(27))}</details>
+ <div class="duo13">${plan?btn('dropPlan',t('delete13b')):pinned?btn('saved131p',T131('saved')):btn('storeCycle',A(154))}${p.method==='m'?btn('modify',A(52)):btn('ready',A(24))}</div>
+ ${plan?btn('pin13',t('pinToHome13'),'text-btn wide'):''}</div>`,back);
+ const paint=()=>{
+   const rows=p.days[d];
+   $('#dayPick13').innerHTML=multi?p.days.map((_,i)=>btn('pickDay',day131(p,i),i===d?'primary':'outline',i)).join(''):'';
+   const head=`<div class="guide131"><b>${tag131(p)}</b>${info13(tech131(p))}</div>`;
+   const start=btn('trainDay',(p.method==='x'?icon131(icons131.clock2)+T131('timer'):icon131(icons131.play,true)+T131('start')),'primary wide launch131');
+   $('#demoRows131').innerHTML=`${head}${p.level===0?info13(T131('brief131')):''}${start}<div class="row between cap131"><h2>${T131('movement')}</h2><small>${p.method==='x'?'4 + 4':countExercises(rows.length)}</small></div>
+   ${rows.map((r,j)=>{const a=catalog13[r.x],g=r.k==='t'?T131('block')+' '+(1+Math.floor(j/3))+' · '+(j%3+1)+'/3':r.k==='x'?(j?'2 · 4 · 6 · 8':'1 · 3 · 5 · 7'):['d','p'].includes(r.k)?T131(r.k)+(r.k==='p'?' · '+r.rest+' s':''):rest131(p,r)?t('rest')+' '+rest131(p,r)+' s':'';
+   return `<div class="move131"><div><b>${e(loc(a[0]))}</b><span>${dose131(p,r)}${[11,80].includes(r.x)?' '+T131('per131'):''}${g?' · '+g:''}</span></div>${movieButton131(r.x)}</div>`}).join('')}
+   ${info13(T131('safe')+(rows.some(r=>[59,62,86,87,89].includes(r.x))?' '+T131('even'):'')+(p.focus==='end'&&p.method!=='x'?' '+T131('timeHelp'):''))}
+   ${p.kit==='out'||p.kit==='bike'?btn('gps',ico('gps')+T131('goGPS'),'outline wide'):''}`;
+   actions.trainDay=()=>{
+     if(p.method==='x')return openTabata131(p,()=>preview131(p,back,plan,d),plan);
+     let exercises=buildSession131(p,d);
+     if(plan?.id13&&exercises.length)Object.assign(exercises[0],{cycleKey13:plan.id13,cycleDay13:d,cycleWeek13:1});
+     launch13({name:base.name+(multi?' · '+day131(p,d):''),exercises})
+   }
+ };
+ actions.pickDay=i=>{d=+i;previewIndex131=d;paint()};
+ actions.saved131p=()=>show(pinned);
+ paint()
+}
+
+
+
+let lastFilters131='',homePicks131=[];
+function homeList131(){
+ const f=prefs131(),key=JSON.stringify(f)+localDay(),slice=sort131(filter131(f),f.path);
+ if(key!==lastFilters131){choice131=0;lastFilters131=key}
+ const salt=Number(localDay().replaceAll('-',''));
+ const cards=slice.length?slice:sort131(workouts131.filter(w=>w.level===f.level&&matchesPath131(w,f.path)),f.path);
+ const favorites=cards.filter(p=>fav131(p.id));
+ const arr=favorites.length?favorites.concat(cards.filter(p=>!fav131(p.id))):cards;
+ const offset=favorites.length||f.path!=='both'?0:(salt+db.workouts.length)%Math.max(1,Math.min(arr.length,8));
+ homePicks131=arr.slice(offset).concat(arr.slice(0,offset));
+ return homePicks131[choice131%homePicks131.length]
+}
+function next131(plan){
+ const last=[...db.workouts].reverse().find(w=>plan.id13!=null&&w.cycleKey13===plan.id13);
+ return last&&Number.isInteger(last.cycleDay13)?(last.cycleDay13+1)%plan.cycle13.days.length:0
+}
+function greeting131(name,from,total,goal){
+ const today=localDay(),days=[...db.workouts.map(stamp13),...af13().map(a=>a.day)].filter(x=>x>=from&&x<=today);
+ const locale=lang==='it'?'it-IT':lang==='de'?'de-DE':'en-GB';
+ $('#home .hello').innerHTML=`<div><div class="date131"><span>${name?A(5)+', '+e(name)+' · ':''}${e(new Date().toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}))}</span> <small class="edition">1.3.1 BETA</small></div><h1>${T131('slogan131')}<br><em>${T131('sign131')}</em></h1></div><button class="avatar131" data-do13="profile" aria-label="${e(A(4))}">${name?e(Array.from(name)[0].toLocaleUpperCase(locale)):ico('user')}</button>`;
+ $('#home13').innerHTML=`<div class="row between week131"><button type="button" class="weekDays131" data-do13="week131" aria-label="${T131('details')}">${Array.from({length:7},(_,i)=>{
+ const dd=new Date(from+'T12:00:00');dd.setDate(dd.getDate()+i);let day=dd.toLocaleDateString('sv-SE'),hit=days.includes(day);
+ return `<span class="${day===today?'today131':''} ${hit?'logged131':''}"><small>${dd.toLocaleDateString(locale,{weekday:'short'}).replace(/\.$/,'')}</small><strong>${hit?icon131(icons131.ok):dd.getDate()}</strong></span>`
+ }).join('')}</button><button type="button" data-do13="profile" aria-label="${T131('weekGoal')+' '+total+'/'+goal}" class="ring131" style="--pct:${Math.min(1,total/goal)*360}deg"><span>${total}/${goal}</span></button></div>`;
+ actions.week131=()=>{
+   modal13(A(17),`<div class="row between"><b>${T131('weekGoal')}</b>${btn('profile',total+' / '+goal+' ›','text-btn')}</div>${Array.from({length:7},(_,i)=>{
+    const dd=new Date(from+'T12:00:00');dd.setDate(dd.getDate()+i);const day=dd.toLocaleDateString('sv-SE');
+    let vals=db.workouts.filter(w=>stamp13(w)===day).map(w=>workoutTitle(w)).concat(af13().filter(w=>w.day===day).map(w=>e(w.name)));
+    return `<div class="librow"><b>${dd.toLocaleDateString(locale,{weekday:'short',day:'numeric'})}</b><span>${vals.join(' · ')||'—'}</span></div>`
+   }).join('')}${btn('history',t('history'),'outline wide')}`)
+ }
+}
+function homeCard131(p){
+ return `<div class="today131card">${pic131(p)}<button class="heroMain131" data-do13="today131" data-val13="${p.id}">
+ <small>${p.method==='x'?'TABATA · 20/10':fav131(p.id)?T131('likes'):T131('daily')}</small>
+ <b>${title131(p)}</b><span>${time131(p)} · ${gear131(p)}</span>
+ <strong>${T131('preview')}${icon131(icons131.arrow)}</strong></button>
+ <button class="shuffle131" aria-label="${T131('change')}" data-do13="shuffle131">${icon131(icons131.swap)}</button></div>`
+}
+actions.shuffle131=()=>{
+ const el=$('#hero131');if(!el)return;choice131++;el.innerHTML=homeCard131(homeList131())
+};
+actions.today131=i=>preview131(workouts131[+i]);
+actions.level131=(i,b)=>{
+ const level=+i;if(level===prefs131().level)return;
+ const old=prefs131();
+ if(commit13(()=>Object.assign(profile(),{level131:level,method131:'',focus131:'',gear131:'',place131:old.place,min131:0}))){
+   choice131=0;$('#suggest131 button[aria-pressed=true]')?.focus({preventScroll:true})
+ }
+};
+actions.find131=()=>{
+ filters131={...prefs131(),min:0,place:'',kit:'',focus:'',method:''};back131='home';libraryY131=0;browse131('home',true)
+};
+actions.pickTab131=()=>{
+ filters131={...prefs131(),level:null,method:'x',place:'',kit:'',min:0,focus:'',open:true};back131='home';libraryY131=0;browse131('home',true)
+};
+function dashboard131(s,fav,name,from,total,goal){
+ greeting131(name,from,total,goal);
+ const resume=hasDraft(),featured=resume||race||fav,cta=$('#home .start-cta'),hero=$('#priority131');
+ const preferred=fav?.cycle13?.days?.[next131(fav)]?.name;
+ const content=resume?$('#workoutName').value:race?A(116):fav?.name;
+ const sub=resume?countExercises(current.length):race?t('nextTime13'):preferred;
+ const tab=workouts131.find(p=>p.method==='x'&&p.level===prefs131().level);
+ hero.hidden=!featured;
+ if(featured){
+   hero.innerHTML=`<div class="priorityText131">${pic131(resume?0:race?2:matching131(fav)||0)}<small>${resume||race?A(23):T131('next')}</small><h2>${e(content)}</h2><p>${e(sub||'')}</p></div>`;
+   hero.append(cta);cta.classList.add('primary');cta.querySelector('span').textContent=resume?t('resumeWorkout'):race?t('nextTime13'):T131('open')+' →';
+   cta.onclick=()=>resume?go('train'):race?actions.gps():show(fav)
+ }else{
+   $('#spare131').append(cta);
+   cta.classList.remove('primary');cta.querySelector('span').textContent='+ '+t('free');cta.onclick=()=>go('train');
+ }
+ const where=$('#suggest131');
+ where.innerHTML=`<div class="heading131"><h2>${T131('idea131')}</h2>${btn('ready',workouts131.length+' '+T131('all131').toLowerCase()+' ›','text-btn')}</div>
+ ${levelsUI131(prefs131().level,'level131')}${sexUI131(audience131(),'path131')}<div id="hero131" aria-live="polite">${homeCard131(homeList131())}</div>
+ <div class="short131">${btn('find131',ico('book')+T131('gear'),'shortLink131') }${btn('today131',icon131(icons131.clock2)+'Tabata','shortLink131',tab.id)}
+ ${btn('saved131',icon131(icons131.heart)+T131('likes'),'shortLink131')}</div>`;
+ const fast=$('#fast13');fast.querySelector('.panel')?.remove();
+ if(featured)where.insertAdjacentHTML('beforeend',btn('train','+ '+t('free'),'outline wide light131'));
+ $('#firstGuide').hidden=true;
+ $('#program13 [data-do13="ready"]').classList.add('em131');
+ $('#program13 [data-do13="ready"]').innerHTML=ico('book')+A(24)+' · '+workouts131.length;
+ $('#program13').prepend($('#program13 [data-do13="ready"]').parentElement);
+ $('#preferences13 .panel').insertAdjacentHTML('afterbegin',btn('openFinder131',icon131(icons131.sliders)+T131('level')+' · '+T131(levels131[prefs131().level]),'outline wide'));
+}
+actions.openFinder131=()=>modal13(T131('pickLevel'),levelsUI131(prefs131().level,'dailyLevel131')+info13(A(27)));
+actions.dailyLevel131=i=>{pop.close();actions.level131(i)};
+
+
+
+Object.assign(L131,{
+ per131:'per lato|per side|je Seite',aerobic131:'Cardio|Cardio|Ausdauer',guidedNote131:'Mantieni un ritmo comodo. Fermati prima se serve.|Go at your own pace. Stop earlier if needed.|Wähle dein Tempo. Bei Bedarf früher stoppen.', descending131:'Riduci il carico dopo ogni passaggio. Una riga per peso. Recupera alla fine.|Lower the weight after each step. Log one load per row, then rest.|Pro Stufe Gewicht reduzieren. Eine Zeile pro Last, danach Pause.',
+ play131:'Tutorial|Tutorial|Anleitung',half131:'Rallenta|Slow down|Langsamer',hint131:'Controlla i valori, spunta ogni serie finita e registra solo quello che hai fatto.|Check the values, tick completed sets and log only what you did.|Prüfe die Werte und hake nur erledigte Sätze ab.',
+ change131:'Modifica serie|Edit sets|Sätze ändern',signal131:'Movimento|Movement|Bewegung',return131:'Ritorno|Return|Zurück',startPos131:'Partenza|Set-up|Start',loop131:'Video animato con riproduzione in ciclo.|Looping animated tutorial.|Animiertes Video in Dauerschleife.',comboEnd131:'Giro concluso|Round finished|Runde fertig',goNext131:'Prossimo|Next|Weiter',prev131:'Ultima volta|Last time|Zuletzt',first131:'Carico a scelta. Puoi registrare 0 se non usi pesi.|Choose the load. Log 0 if unloaded.|Gewicht selbst auswählen, ohne Last 0 eintragen.',ok131:'Salva|Save|Speichern',nextSet131:'Prossima serie|Next set|Nächster Satz',
+ safe131:'Riscaldati prima di iniziare. Adatta ritmo, serie e pause. Fermati se avverti dolore o malessere.|Warm up first. Adapt the pace, sets and rest. Stop if you feel pain or unwell.|Vorher aufwärmen. Tempo, Sätze und Pausen anpassen. Bei Schmerzen oder Unwohlsein aufhören.',
+ mentor131:'Segui A, B, C e poi riparti da A. Riposa dopo C o prima se necessario.|Do A, B, C, then repeat. Rest after C or sooner if needed.|A, B, C und wieder von vorn. Nach C oder bei Bedarf früher pausieren.',
+ block131:'Blocco|Block|Block',round131:'Giro|Round|Runde',noRest131:'Cambio esercizio|Switch movement|Übungswechsel',labelX131:'8 intervalli · 20 secondi di lavoro e 10 di recupero. Alterna i due movimenti a un ritmo gestibile.|8 intervals · 20 seconds work and 10 seconds rest. Alternate the two moves at your own pace.|8 Intervalle mit 20 s Bewegung und 10 s Pause. Abwechseln im eigenen Tempo.',
+ saved131:'Salvato nello storico|Saved to history|Im Verlauf gespeichert',pace131:'Secondi effettivi|Actual seconds|Tatsächliche Sekunden',mp4err:'Riproduzione non supportata: segui le istruzioni qui sotto.|Video not supported. See the written cues below.|Video nicht unterstützt. Hinweise unten lesen.'
+});
+const clips131=()=>window.tesMotion131||{};
+const findMovie131=name=>catalog13.findIndex(([ns])=>ns.some(n=>clean13(n)===clean13(String(name))));
+function movieButton131(i){
+ if(!Object.prototype.hasOwnProperty.call(movieKeys131(),i)||!catalog13[i])return '';
+ return `<button type="button" class="play131" data-do13="movie131" data-val13="${i}" aria-label="${T131('clip')} · ${e(loc(catalog13[i][0]))}">${icon131(icons131.play,true)}<span>${T131('play131')}</span></button>`
+}
+const keysMovie131=Object.fromEntries([...new Set(workouts131.flatMap(p=>p.days.flatMap(d=>d.map(r=>r.x))))].map(n=>[n,true]));
+function movieKeys131(){return keysMovie131}
+function movieSrc131(id){
+ const data=clips131()[id];return typeof data==='string'?'data:video/mp4;base64,'+data:''
+}
+function movieCue131(id){
+ const exercise=catalog13[id];
+ return [99,100].includes(+id)?T131('bikecue'):[94,95].includes(+id)?T131('walking'):loc(exercise[2])
+}
+actions.movie131=n=>{
+ const id=+n;if(!catalog13[id]||!(id in keysMovie131))return;
+ const [names,muscle]=catalog13[id],d=$('#movie131'),clip=movieSrc131(id);
+ d.innerHTML=`<div class="dialog-head"><small>${T131('clip')}</small>${btn('hideMovie131','×','x')}</div>
+ <h2>${e(loc(names))}</h2><div class="clip131">${clip?`<video loop muted playsinline controls preload="auto" aria-label="${e(loc(names))}"></video>`:''}</div>
+ <div role="status" id="movieHint131">${clip?T131('loop131'):T131('offline')}</div>
+ ${clip?`<div class="row between pace131">${btn('half131','0.5×','outline') }${btn('half131','1×','primary',1)}${btn('replay131','↻ '+T131('repeat131'),'outline')}</div>`:''}
+ <p>${e(movieCue131(id))}</p>${info13(T131('diagram131'))}${btn('hideMovie131',t('close'),'outline wide')}`;
+ d.querySelector('.x').setAttribute('aria-label',t('close'));
+ d.showModal();d.scrollTop=0;const v=d.querySelector('video');
+ if(v){
+   v.onerror=()=>$('#movieHint131').textContent=T131('mp4err');
+   v.muted=true;v.src=clip;v.play().catch(()=>{});
+   actions.half131=(key,b)=>{v.playbackRate=key?1:0.5;d.querySelectorAll('[data-do13=half131]').forEach(x=>x.className=x===b?'primary':'outline');v.play().catch(()=>{})};
+   actions.replay131=()=>{v.currentTime=0;v.play().catch(()=>{})}
+ }
+ d.onclose=()=>{if(v){v.pause();v.removeAttribute('src');v.load()}d.replaceChildren()};
+};
+actions.hideMovie131=()=>$('#movie131').close();
+function inSession131(ex,i){
+ let id=findMovie131(ex.name),mode=ex.style131;
+ const prior=!ex.seconds13?[...db.workouts].reverse().flatMap(w=>w.exercises).find(r=>!r.seconds13&&(id<0?r.name===ex.name:findMovie131(r.name)===id)):null;
+ const doc=prior&&['p','t','d','m'].includes(mode)?`<p class="past131">${T131('prev131')} · ${prior.sets.map(s=>fmt(+s.weight)+' '+unit()+' × '+fmt(+s.reps)).join(' / ')}</p>`:'';
+ let focus='';
+ if(mode==='t')focus=`<div class="tri131" data-trio131="${i}">${T131('t')} · ${T131('block131')} ${1+Math.min(10,+ex.trio131||0)} · ${['A','B','C'][ex.pos131]||''}</div>`;
+ if(mode==='d'||mode==='p')focus=info13(T131(mode==='d'?'descending131':'pinfo'));
+ if(mode==='x')focus=info13(T131('labelX131'));
+ return `<div class="log131">${focus}${doc}${movieButton131(id)}</div>`
+}
+function afterSet131(i,j){
+ const ex=current[i];if(!ex)return false;
+ if(ex.style131==='t'){
+   const block=current.map((a,x)=>[a,x]).filter(([a])=>a.style131==='t'&&a.trio131===ex.trio131).sort(([a],[b])=>a.pos131-b.pos131);
+   if(block.length!==3)return true;
+   const next=block.find(([a])=>a.sets[j]&&!a.sets[j].done);
+   if(next){jumpSet131(next[1],j);return false}
+   if(block[0][0].sets[j+1])jumpSet131(block[0][1],j+1);
+   else if(current[block.at(-1)[1]+1])jumpSet131(block.at(-1)[1]+1,0);
+   return true
+ }
+ if(ex.style131==='d'&&j<ex.sets.length-1){toast(T131('step'));return false}
+ return ex.style131!=='x';
+}
+function jumpSet131(i,j){
+ let el=document.querySelector('[data-e="'+i+'"][data-s="'+j+'"][data-k="done"]');
+ if(!el)return;let card=el.closest('article');if(!card)return;
+ card.scrollIntoView({block:'start'});card.classList.add('go131');setTimeout(()=>card.classList.remove('go131'),1250);
+}
+
+
+
+let tab131=null;
+function openTabata131(p,back,plan=null){
+ if(!p||p.method!=='x'||tab131)return;
+ if(hasDraft()||race||$('#timerDialog').open){toast(T131('keep131'));return}
+ const dlg=$('#tabata131'),rows=p.days[0];
+ pop.close();
+ let elapsed=0,base=0,running=false,interval=0,signal=null,stay=null,marked=false,prev=-10;
+ const goal=240000,prep=5000,rowsAt=n=>rows[n%rows.length],label=r=>loc(catalog13[r.x][0]);
+ const timecode=m=>[Math.floor(m/60),m%60].map(n=>String(n).padStart(2,'0')).join(':');
+ const now=()=>performance.now();
+ const get=()=>Math.min(prep+goal,running?elapsed+now()-base:elapsed);
+ const clear=()=>{clearInterval(interval);interval=0;stay?.release?.().catch(()=>{});stay=null};
+ function sound(n){
+   if(!signal||!$('#sound131')?.checked)return;
+   try{const source=signal.createOscillator(),gain=signal.createGain();source.frequency.value=n;source.connect(gain);gain.connect(signal.destination);gain.gain.setValueAtTime(.035,signal.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,signal.currentTime+.19);source.start();source.stop(signal.currentTime+.21)}catch{}
+ }
+ function reset(){
+   const fresh=elapsed===0&&!running;elapsed=0;running=false;marked=false;prev=-10;clear();paint()
+ }
+ function paint(){
+   const n=get(),spent=Math.max(0,n-prep),index=n<prep?-1:Math.floor(spent/30000),done=n>=prep+goal,phase=done?3:index<0?0:spent%30000<20000?1:2;
+   let end=phase===0?prep:done?prep+goal:prep+index*30000+(phase===1?20000:30000);
+   const id=done?17:index*2+phase;
+   if(done&&running){running=false;elapsed=prep+goal;clear()}
+   const ex=rowsAt(Math.max(0,index)),next=rowsAt((index<0?0:index+1));
+   if(id!==prev){
+     if(prev!==-10&&running||done)sound(phase===1?950:phase===3?1100:580);
+     prev=id;
+     $('#phase131').textContent=T131(['beforeTab','workTab','restTab','doneTab'][phase]);
+     $('#tabHead131').textContent=done?T131('doneTab'):label(phase===2?next:ex);
+     $('#tabExplain131').textContent=done?'04:00':phase===2?T131('nextTab')+' · '+T131('step131')+' '+Math.min(8,index+2)+'/8':T131('roundTab')+' '+(Math.max(index,0)+1)+' / 8';
+     if(phase===2&&index===7){$('#tabHead131').textContent=T131('restTab');$('#tabExplain131').textContent=T131('roundTab')+' 8 / 8'}
+     $('#progress131').innerHTML=Array.from({length:8},(_,k)=>`<i class="${k<index||done?'hit':k===index?'live':''}"></i>`).join('');
+     const anim=$('#tabMovie131');anim.pause();if(!done&&phase!==2)anim.src=movieSrc131(ex.x);
+     anim.hidden=phase===2||done;
+     dlg.dataset.state=String(phase);
+   }
+   const secs=Math.max(0,Math.ceil((end-n)/1000));
+   $('#phaseTime131').textContent=timecode(secs);
+   $('#phaseDial131').style.setProperty('--pct',(1-(end-n)/[prep,20000,10000,1][phase])*360+'deg');
+   $('#totalTime131').textContent=timecode(Math.ceil((goal-spent)/1000));
+   $('#tabMain131').textContent=done?T131('saveTab'):!running?(n>0?T131('goTab'):T131('playTab')):T131('pauseTab');
+   $('#tabStatus131').textContent=!running&&n>0&&!done?T131('paused'):'';
+   const anim=$('#tabMovie131');if(!running||anim.hidden)anim.pause();else if(anim.paused&&anim.src)anim.play().catch(()=>{});
+ }
+ function pause(){
+   if(!running)return;elapsed=get();running=false;clear();paint()
+ }
+ function tick(){
+   if(document.hidden||!dlg.open)return pause();paint()
+ }
+ function run(){
+   if(running)return pause();
+   if(elapsed>=prep+goal)return log();
+   if($('#sound131').checked)try{const AudioC=window.AudioContext||window.webkitAudioContext;if(AudioC){signal=signal||new AudioC();signal.resume().catch(()=>{});sound(480)}}catch{}
+   base=now();running=true;interval=setInterval(tick,100);paint();
+   navigator.wakeLock?.request('screen').then(x=>{if(running)stay=x;else x.release().catch(()=>{})}).catch(()=>{});
+ }
+ function log(){
+  if(marked||get()<goal+prep)return;
+  const exercises=buildSession131(p,0);
+  exercises.forEach(a=>a.sets.forEach(s=>s.done=true));
+  if(plan?.id13)Object.assign(exercises[0],{cycleKey13:plan.id13,cycleDay13:0,cycleWeek13:1});
+  const session={name:loc(p.title)+' · 04:00',defaultName:false,date:new Date().toLocaleDateString('it-IT'),day13:localDay(),exercises,method131:'Tabata',duration131:240,...(plan?.id13?{cycleKey13:plan.id13,cycleDay13:0,cycleWeek13:1}:{})};
+  marked=true;
+  if(!commit13(()=>db.workouts.push(session))){marked=false;return}
+  countUsage(true);dlg.close();go('history');toast(t('workoutSaved'))
+ }
+ const quit=()=>{pause();if(!marked&&elapsed>0&&!confirm(T131('exit131')))return;dlg.close()};
+ dlg.innerHTML=`<div class="row between"><b>Tabata · 20/10</b>${btn('quitTab131','×','x')}</div>
+ <div class="tabBody131"><small id="phase131"></small>
+ <div class="progress131" id="progress131"></div>
+ <div id="phaseDial131"><b id="phaseTime131">00:05</b></div>
+ <div aria-live="polite"><small id="tabExplain131"></small><h2 id="tabHead131"></h2></div>
+ <video id="tabMovie131" loop muted playsinline aria-hidden="true"></video>
+ <div class="row between"><span id="tabStatus131"></span><span>${T131('remaining')} <b id="totalTime131"></b></span></div>
+ <button type="button" class="primary wide" id="tabMain131"></button><label class="check13"><input type="checkbox" id="sound131" checked>${T131('sound')}</label>
+ <div class="duo13">${btn('quitTab131',T131('stopTab'))}${btn('restartTab131',T131('againTab'))}</div>${info13(T131('tabHelp'))}</div>`;
+ dlg.querySelector('.x').setAttribute('aria-label',t('close'));dlg.showModal();dlg.scrollTop=0;$('#tabMovie131').muted=true;paint();
+ $('#tabMain131').onclick=run;actions.quitTab131=quit;actions.restartTab131=()=>{pause();if(!elapsed||confirm(T131('askTab')))reset()};
+ dlg.oncancel=ev=>{ev.preventDefault();quit()};
+ document.addEventListener('visibilitychange',tick);window.addEventListener('pagehide',pause);window.addEventListener('blur',pause);
+ tab131={pause};
+ dlg.onclose=()=>{clear();signal?.close().catch(()=>{});document.removeEventListener('visibilitychange',tick);window.removeEventListener('pagehide',pause);window.removeEventListener('blur',pause);$('#tabMovie131')?.pause();dlg.replaceChildren();tab131=null}
+}
+
+
+
 function home(){
   // Il programma viene riproposto in testa alla Home dopo il salvataggio.
   const resume=hasDraft();
@@ -1184,7 +1782,7 @@ function home(){
   $('#program13').innerHTML=`<div class="duo13">${btn('scan',ico('scan')+t('scan'),'primary')}${btn('write',t('new13'))}</div><div class="duo13">${btn('ready',A(24))}${btn('library',A(40))}</div>`;
   $('#live13').innerHTML=`<div class="duo13">${btn('library',t('libraryBtn'))}${btn('saveplan',A(51))}</div><details class="guide13"><summary>${A(25)}</summary>${info13(A(26)+' '+A(28)+' '+t('unitsTime'))}</details>`;
   $('#preferences13').innerHTML=`<div class="panel">${btn('profile',ico('user')+A(4),'outline wide')}${btn('help',ico('talk')+t('ask13'),'outline wide')}${info13(t('localData'))}${btn('check',A(71),'text-btn')}</div>`;
-  gpsHistory();trend13();personal13();
+  gpsHistory();trend13();personal13();dashboard131(s,fav,name,from,total,goal);
 }
 actions.featured=()=>show(db.plans.find(p=>p.cycle13));
 actions.profile=()=>{
@@ -1195,18 +1793,9 @@ actions.profile=()=>{
     ${info13(t('localData'))}${btn('saveProfile',A(10),'primary wide')}`);
 };
 actions.saveProfile=()=>{
-  if(commit13(()=>Object.assign(profile(),{nick13:$('#nick13').value.trim(),goal13:+$('#target13').value,interest13:+$('#interest13').value,auto13:$('#auto13').checked,setup13:true}))){
+  if(commit13(()=>Object.assign(profile(),{place131:'',nick13:$('#nick13').value.trim(),goal13:+$('#target13').value,interest13:+$('#interest13').value,auto13:$('#auto13').checked,setup13:true}))){
     pop.close();go('home');toast(t('settingsSaved'));
   }
-};
-actions.ready=()=>{
-  const i=[32,14,15,16].indexOf(profile().interest13),first=[0,1,2,6][i]||0;
-  nav13(A(24),info13(A(27))+programs13().map(([name,days],n)=>[name,days,n]).sort((a,b)=>(b[2]===first)-(a[2]===first)).map(([name,days,n])=>`<div class="panel"><div class="row between"><b>${e(name)}</b>${btn('usePreset',t('open13'),'text-btn',n)}</div><small>${A(21)} · ${days.length}</small><p class="muted">${days.map(d=>e(loc(catalog13[d[0]][0]))).join(' · ')}</p></div>`).join(''),'plans');
-};
-actions.usePreset=n=>{
-  const [name,days]=programs13()[n];
-  let raw=days.map((ids,i)=>t('day13')+' '+String.fromCharCode(i+65)+'\n'+ids.map(k=>loc(catalog13[k][0])+' | '+(k>=94?'1x10 min':'2x8')).join('\n')).join('\n\n');
-  show({name,cycle13:parse13(raw)},true)
 };
 function launch13(plan){
   pop.close();
@@ -1216,7 +1805,7 @@ function findEx13(name){return catalog13.find(x=>x[0].some(n=>n.toLowerCase()===
 function exercise13(name,spec='1x1',rest=0){
   let match=new RegExp(setSpec13.source,'i').exec(spec);
   const entry=findEx13(name),data=match?match[2]:'',n=Math.min(40,+(match?.[1]||1));
-  const seconds13=/min|sec|[′’'"”″]|\ds\b|MAX s\b/i.test(data)||/plank|isometr|unterarmstütz/i.test(name)&&/max/i.test(data);
+  const seconds13=/min|sec|[′’'"”″]|\d\s*s\b|MAX s\b/i.test(data)||/plank|isometr|unterarmstütz/i.test(name)&&/max/i.test(data);
   const secs=data.match(/^(\d+)\s*(min(?:.*)?|sec.*|s\b|['′’"])(?:\s*(\d+))?/i);
   const reps=seconds13&&secs?(/min|['′’]/i.test(secs[2])?+secs[1]*60+(+secs[3]||0):+secs[1]):data===String(parseInt(data))&&!seconds13?parseInt(data):0;
   return {name,muscle:entry?t(entry[1]):t('other'),seconds13,target13:spec,rest13:rest,
@@ -1227,6 +1816,7 @@ function target(ex,i){
   return `<div class="goal13">${ex.target13?'<strong>'+e(ex.target13)+'</strong>':''}${ex.rest13?' · '+t('rest')+' '+e(ex.rest13)+' s':''}${ex.seconds13?info13(t('unitsTime')):''}
   ${last?info13(A(56)+' · '+last.sets.map(s=>last.seconds13?fmt(s.reps)+' s':fmt(s.weight)+' '+unit()+' × '+fmt(s.reps)).join(' / ')):''}
   ${ex.guide13?info13(e(ex.guide13)):''}
+  ${inSession131(ex,i)}
   ${btn('library',A(44),'text-btn',i)}${btn('editEx',A(52),'text-btn',i)}</div>`
 }
 function rest(ex,auto){
@@ -1247,7 +1837,7 @@ actions.library=(index='')=>{
  modal13(A(40),`<input type="search" id="filter13" aria-label="${A(41)}" placeholder="${A(41)}"><select id="muscle13" aria-label="${A(39)}">${option13('',A(39),'')}${[...new Set(catalog13.map(c=>c[1]))].map(k=>option13(k,t(k),'')).join('')}</select><div id="lib13"></div>${btn('custom',A(42),'outline wide')}`);
  function list(){
    const q=$('#filter13').value.trim().toLowerCase(),cat=$('#muscle13').value;
-   $('#lib13').innerHTML=catalog13.map(([name,group,cue],i)=>(!cat||group===cat)&&name.some(n=>n.toLowerCase().includes(q))?`<div class="librow"><details><summary>${e(loc(name))}</summary>${info13(loc(cue))}</details>${btn('add13',index===''?t('add'):A(44),'text-btn',i+':'+index)}</div>`:'').join('')||info13(A(84))
+   $('#lib13').innerHTML=catalog13.map(([name,group,cue],i)=>(!cat||group===cat)&&name.some(n=>n.toLowerCase().includes(q))?`<div class="librow"><details><summary>${e(loc(name))}</summary>${info13(loc(cue))}${movieButton131(i)}</details>${btn('add13',index===''?t('add'):A(44),'text-btn',i+':'+index)}</div>`:'').join('')||info13(A(84))
  }
  $('#filter13').oninput=$('#muscle13').onchange=list;list()
 };
@@ -1280,6 +1870,7 @@ function trend13(){
 let selected13=null,temp13=false,editing13=null;
 function show(plan,temp=false){
   selected13=plan;temp13=temp;
+  const guided131=matching131(plan);if(guided131)return preview131(guided131,'plans',plan,next131(plan));
   const p=plan.cycle13;
   const previous=[...db.workouts].reverse().find(w=>w.cycleKey13===plan.id13&&plan.id13!=null);
   const numbered=p.groups.flat().sort((x,y)=>x-y);
@@ -1294,7 +1885,7 @@ function show(plan,temp=false){
     $('#dayPick13').innerHTML=p.days.map((dd,i)=>btn('pickDay',e(dd.name),i===d?'primary':'outline',i)).join('');
     $('#rows13').innerHTML=`<div class="panel"><div class="row between"><strong>${e(day.name)}</strong><small>${countExercises(rows.length)}</small></div>
     ${p.rest?info13(t('rest')+' · '+p.rest+' s'):''}
-    ${rows.map(r=>`<div class="librow"><b>${e(r.name)}</b><span>${e(r.targets[col])}${r.rest?' · '+r.rest+' s':''}</span></div>`).join('')||info13(t('sessionSkip'))}
+    ${rows.map(r=>`<div class="librow"><b>${e(r.name)} ${movieButton131(findMovie131(r.name))}</b><span>${e(r.targets[col])}${r.rest?' · '+r.rest+' s':''}</span></div>`).join('')||info13(t('sessionSkip'))}
     ${p.note?info13(e(p.note)):''}</div>${rows.length?btn('trainDay',t('go13'),'primary wide'):''}`;
     actions.trainDay=()=>{
       const exercises=rows.map(r=>exercise13(r.name,r.targets[col],r.rest||p.rest));
@@ -1563,7 +2154,8 @@ function near13(a,b){
 }
 function understand13(s,prev=''){
  const query=clean13(s),words=new Set(query.split(' ')),matches=re=>re.test(query);
- if(matches(/dieta|calori|farmac|malatt|dolore|nutrition|diet |pain|schmerz|ernahrung|injury|terapia|diagnosi/))return 'Off';
+ const key131=freshTopics131.find(k=>strings['q'+k].some(v=>clean13(v)===query));if(key131)return key131;
+ if(matches(/malessere|infortun|gravid|schwanger|pregnan|nutrit|terapia|injur|dieta|calori|farmac|malatt|dolore|nutrition|diet |pain|schmerz|ernahrung|injury|terapia|diagnosi/))return 'Off';
  if(!query)return '';
  if(matches(/scheda.*fot|fot.*sched|scheda.*scann|fotocamer/)&&!matches(/correg|sbagl|errore/))return 'Scan';
  if(matches(/ho (?:gia )?(?:una|la) scheda|importare la scheda|ho un programma|scheda cartacea|scheda stampata/)&&!matches(/salvat|mia settiman/))return 'Scan';
@@ -1598,10 +2190,124 @@ function understand13(s,prev=''){
  return scores[0][1]?scores[0][0]:''
 }
 actions.installHelp=()=>{pop.close();$('#installDialog').showModal()};
+
+// Local help: only the current open conversation retains the last plan filters.
+const extraHelp131={
+ Pick131:['Ho 20 minuti a casa','I have 20 minutes at home','20 Minuten zu Hause',
+ 'Indica tempo, posto, livello o attrezzi. Puoi cambiare un filtro nella domanda successiva. Le durate sono stime per seduta.',
+ 'Tell me the time, location, level or equipment. Change a filter in your next question. Times are estimates per session.',
+ 'Nenne Dauer, Ort, Niveau oder Ausrüstung. Ändere einen Filter mit deiner nächsten Frage. Zeiten gelten ungefähr pro Einheit.'],
+ Clip131:['Video dello squat','Show a squat video','Video zur Kniebeuge',
+ 'Tocca «Guarda il video» accanto a un esercizio della scheda o del diario. Puoi rallentare a 0,5× e rivedere il movimento. Sono animazioni indicative, non riprese di un istruttore.',
+ 'Tap Watch tutorial beside a move in a plan or the journal. You can slow it to 0.5× and replay. These are illustrative animations, not live demonstrations.',
+ 'Wähle Video ansehen neben der Übung im Plan oder Tagebuch. Bei 0,5× läuft die Bewegung langsamer. Die Videos sind vereinfachte Animationen, keine Live-Aufnahmen.'],
+ Methods131:['Come funzionano le serie?','How do sets work?','Wie funktionieren Sätze?',
+ 'Apri Filtri → Metodo nelle Schede pronte. In 3 × 10 fai tre serie da dieci. In 12 · 10 · 8 cambia il numero di ripetizioni. Spunta solo le serie fatte.',
+ 'In the plans, open Filters → Method. 3 × 10 means three sets of ten; 12 · 10 · 8 changes the reps each set. Mark only completed sets.',
+ 'Öffne Filter → Methode. 3 × 10 heißt drei Sätze mit je zehn Wiederholungen; 12 · 10 · 8 gibt verschiedene Wiederholungszahlen an. Hake nur erledigte Sätze ab.'],
+ X131:['Come avvio Tabata?','How do I start Tabata?','Wie starte ich Tabata?',
+ 'Salva o termina prima la seduta aperta. Scegli il livello, guarda i due tutorial e avvia il timer. Lascia l’app visibile: se passi a un’altra schermata il timer va in pausa. A fine sessione tocca Salva nello storico.',
+ 'Finish or save any open session first. Pick a level, watch both tutorials and start the timer. Keep this screen visible: leaving it pauses the timer. At the end tap Save to history.',
+ 'Beende oder speichere laufende Trainings zuerst. Wähle ein Niveau, sieh beide Videos an und starte den Timer. Lass die App im Vordergrund, sonst pausiert sie. Speichere zum Schluss im Verlauf.'],
+ Heart131:['Come ritrovo le preferite?','Where are my favorites?','Wo sind meine Favoriten?',
+ 'Tocca il cuore accanto alla scheda. La ritrovi in Home → Preferiti, nel diario attivo. Il cuore non registra una seduta.',
+ 'Tap the heart on a plan. Open Favorites on Home in the same journal. A heart does not log a workout.',
+ 'Tippe auf das Herz am Plan. Du findest ihn im selben Tagebuch unter Favoriten auf der Startseite. Ein Herz speichert kein Training.'],
+ Home131:['Come cambio la proposta?','Change the daily pick','Tagesvorschlag ändern',
+ 'Scegli livello e percorso nella Home. La freccia circolare cambia proposta. Donna e Uomo sono raccolte, non vincoli: scegli Tutte per vedere ogni scheda. Per fissare una scheda, salvala e aprila da Programmi.',
+ 'Choose a level and collection on Home. Tap the circular arrows to change the pick. Women and Men are collections, not restrictions. Choose All to browse every plan. To pin one, save it and open it in Plans.',
+ 'Wähle Niveau und Auswahl auf der Startseite. Der Kreispfeil wechselt den Vorschlag. Frauen und Männer sind Sammlungen. Mit Alle siehst du alle Pläne. Speichere und öffne einen Plan, um ihn anzuheften.'],
+ T131:['Cos’è un tri-set?','What is a tri-set?','Was ist ein Dreiersatz?'],
+ D131:['Come registro lo stripping?','Log a drop set','Dropsatz eintragen'],
+ P131:['Come leggo una piramide?','Read a pyramid','Pyramide lesen'],
+ M131:['Cos’è la multiserie?','What are straight sets?','Was sind mehrere Sätze?']
+};
+strings['aHelp']=["Sono la guida locale di TESAURON. Posso trovare schede in base a tempo, livello e attrezzi, spiegare i metodi, aprire un tutorial o aiutarti con il diario. Non scelgo carichi e non do consigli medici.", "I’m the local TESAURON guide. I can find plans by time, level and equipment, explain training methods, open tutorials or help with the journal. I don’t prescribe loads or give medical advice.", "Ich bin die lokale TESAURON-Hilfe. Ich finde Pläne nach Zeit, Niveau und Ausrüstung, erkläre Methoden und öffne Videos oder das Tagebuch. Ich gebe keine Gewichts- oder medizinischen Empfehlungen."];
+strings['aStart']=["Se non hai una scheda, scegli il livello in Home e apri Vedi scheda. Controlla attrezzi e durata, guarda un video e avvia la seduta. Hai una scheda su carta? Usa lo scanner e verifica il testo.", "No plan yet? Choose a level on Home and preview a plan. Check the equipment and time, watch a tutorial, then start. For a paper plan, use the scanner and check the text.", "Noch kein Plan? Wähle auf der Startseite dein Niveau und öffne einen Vorschlag. Prüfe Zeit und Geräte, sieh ein Video an und starte. Nutze den Scanner für Papierpläne und prüfe den Text."];
+strings['aProfile']=["Scegli un soprannome e l’obiettivo settimanale. Per un’altra persona sullo stesso telefono usa «Cambia diario» nelle impostazioni. I diari sono locali e non protetti da password.", "Set a nickname and a weekly goal. For another person on this device use separate journals in Settings. Journals are local and not password-protected.", "Wähle Spitznamen und Wochenziel. Nutze für weitere Personen separate Tagebücher in den Einstellungen. Diese sind lokal und nicht durch ein Passwort geschützt."];
+strings['aUpdate']=["Esporta prima un backup. Dopo la pubblicazione, apri la stessa icona con Internet attivo. Se vedi la vecchia versione, chiudi tutte le finestre dell’app e riapri. Controlla 1.3.1 Beta in Home. Non cancellare i dati e non rimuovere l’icona.", "First export a backup. After publication, open the same icon online. If the old version appears, close all app windows and reopen. Look for 1.3.1 Beta on Home. Do not clear data or remove the icon.", "Exportiere ein Backup. Öffne nach der Veröffentlichung das gleiche Symbol online. Bei alter Version alle App-Fenster schließen und erneut öffnen. Achte auf 1.3.1 Beta. Lösche weder Daten noch Symbol."];
+strings['aLibrary']=["Apri la libreria da Allenamento e cerca un nome. Toccalo per leggere le istruzioni e, se presente, guarda il video. Usa Aggiungi per inserirlo. La libreria contiene anche esercizi senza video.", "Open the library in Training and look up a name. Tap it for instructions and a video if available. Use Add to insert it. Not every library exercise has a video.", "Öffne im Training die Bibliothek. Tippe auf den Übungsnamen für Hinweise und, falls vorhanden, ein Video. Mit Hinzufügen übernimmst du die Übung. Nicht alle Übungen haben ein Video."];
+const freshTopics131=Object.keys(extraHelp131);
+for(const [key,text] of Object.entries(extraHelp131)){
+ strings['q'+key]=text.slice(0,3);
+ strings['a'+key]=text.length>3?text.slice(3):L131[key[0].toLowerCase()+'info'].split('|');
+}
+const line131=(s)=>loc(s.split('|'));
+const newWords131={
+ short:'Non ci sono schede con tutti questi criteri. Puoi modificare i filtri indicati.|No plan matches every criterion. Adjust the filters below.|Kein Plan passt zu allen Kriterien. Ändere die Filter.',
+ noClip:'Non ho trovato un video preciso. Cerca un esercizio nella libreria e apri il nome per vedere se ha un tutorial.|No exact video found. Open an exercise in the library to check for a tutorial.|Kein passendes Video. Öffne eine Übung in der Bibliothek und prüfe, ob es ein Video gibt.',
+ results:'Schede trovate|Matching plans|Passende Pläne',
+ watch:'Vedi il tutorial|Watch tutorial|Anleitung ansehen',
+ next:'Esempi: “20 minuti a casa”, “video squat”, “tri-set avanzato”.|Try “20 min at home”, “squat video”, “advanced tri-set”.|Zum Beispiel „20 Minuten zu Hause“, „Kniebeuge Video“, „Dreiersatz fortgeschritten“.'
+};
+function helper131(input,topic,previous,memory){
+ const s=clean13(input),has=re=>re.test(s),say=key=>line131(newWords131[key]);
+ if(topic&&!freshTopics131.includes(topic))return;
+ if(!topic){
+   if(!s||has(/dolor|malessere|schmerz|pain|medic|diagnos|infortun|injur|dieta|calori|farmac|therap|terapia|gravid|pregnan|nutrit|schwanger/))return;
+   if(has(/scanner|scansi|fot[ao]|foto|camera|scann|backup|ripristin|gps|chronolog|import|foto|diar[iy] separat|export|storic|history|app store|ios|installa|install |android|aktualisier|aggiorn|sprach|lingua|password|version|upload|scansione/))return;
+   const exact=freshTopics131.find(k=>strings['q'+k].some(v=>clean13(v)===s));
+   if(exact)topic=exact;else if(Object.keys(helpTopics13).some(k=>strings['q'+k].some(v=>clean13(v)===s)))return;
+ }
+ const opt={path:'both',level:null,min:0,kit:'',place:'',focus:'',method:'',q:'',open:true,likes:false};
+ const methods=[['x',/tabat|20 10 8/],['t',/tri ?se[ttr]|triset|triple set|dreiersatz/],['d',/stripp|striping|drop ?set|scala di carico|dropsatz/],['p',/piramid|pyram/],['m',/multi ?seri|serie tradiz|straight set|mehrere satze/]];
+ const method=methods.find(([m,re])=>topic?topic===m.toUpperCase()+'131':has(re))?.[0]||'';
+ let kind=topic||(has(/video|tutorial|animaz|dimostra|mostra.*eseg|come (?:si )?(?:fa |faccio |eseg)|how (to|do i)|anleitung|zeitlupe/)&&!method?'Clip131':
+ method?method.toUpperCase()+'131':has(/preferit|cuor[ei]|favorit|herz|heart/)?'Heart131':
+ has(/proposta|suggerimento|tutte donna|uomo e donna|donna e uomo|daily pick|tagesvorschlag|personalizz.*(allenam|proposta)|profilo.*livello|cambi.*livell/)?'Home131':
+ has(/tecnich|quali metod|metod[io] di|intensificaz|leggo.*(numer|ripetizion)|metod[oi] avanzat|come funzionano le serie|set methods|methoden/)?'Methods131':'');
+ if(!topic&&!kind&&has(/(salv|crea|caric|mio|mia |aggiung|aggiunt|my |mein |edit|custom|erstell|correg|modific|puntare|diario|allenamento libero|avvia|registro|registra|riprendi|problema)/)&&!has(/senza (?:un[ao]? )?sched|schede pront/))return;
+ if(kind==='Clip131'){
+   let best=-1,score=0;
+   const list=Object.keys(keysMovie131).map(Number);
+   for(const i of list)for(const n of catalog13[i][0]){
+     const normal=clean13(n),words=normal.split(' ').filter(k=>k.length>2&&!['con','del','della','alla','per','and','with','bei','mit','auf','the'].includes(k));
+     const rank=(' '+s+' ').includes(' '+normal+' ')?1000+normal.length:words.filter(w=>(' '+s+' ').includes(' '+w+' ')).reduce((a,v)=>a+v.length,0)/Math.max(1,words.length);
+     if(rank>score){best=i;score=rank}
+   }
+   if(has(/\bsquat\b|kniebeuge/) && (!score||score<10))best=list.find(i=>catalog13[i][0].some(n=>clean13(n)==='squat libero'))??best;
+   const open=best>=0?btn('movie131',say('watch')+' · '+e(loc(catalog13[best][0])),'primary',best):btn('library',A(40),'primary');
+   return {id:kind,text:(best>=0?t('a'+kind):say('noClip'))+(best>=0?'\n'+movieCue131(best):''),links:open,related:['Pick131','Methods131']};
+ }
+ if(kind==='Heart131'||kind==='Home131'||kind==='Methods131')return {id:kind,text:t('a'+kind),links:kind==='Heart131'?btn('saved131',T131('likes')+' →','primary'):kind==='Home131'?btn('home',t('home')+' →','primary'):'',related:kind==='Methods131'?['M131','T131','D131','P131','X131']:['Pick131','Clip131']};
+ const choice=(pairs)=>pairs.find(([exp])=>has(exp))?.[1],set={};
+ const dur=s.match(/\b(\d{1,2})\s*(?:min\b|minuti?|mins\b|minutes?|minuten?|m\b)/);
+ if(dur&&+dur[1])set.min=+dur[1];
+ if(has(/mezz ora|half an hour|halbe stunde/))set.min=30;
+ const fields={
+ level:[[/principiant|prim[ei] armi|facil|beginner|easy|einsteiger|anfanger|leicht/,0],[/intermedi|mittelstuf|middle|intermediate/,1],[/avanzat|espert|difficil|advanced|harder|fortgeschritten|schwer/,2]],
+ place:[[/palestra|\bgym\b|studio/,'gym'],[/\bcasa\b|at home|daheim|zu hause|zuhause|home workout/,'home'],[/aperto|parco|fuori|outdoor|draussen|freien/,'out']],
+ kit:[[/senza (?:attrezz|pesi)|corpo libero|body ?weight|no equipment|eigengewicht|ohne gerat/,'bw'],[/manub|dumbbell|kurzhantel/,'db'],[/elastico|band\b/,'band'],[/bici|bike|ciclismo|fahrrad/,'bike']],
+ focus:[[/glute|gamb|\blegs?\b|beine|unterkorper/,'legs'],[/pett[oi]|dors[oi]|spalle|parte alta|schiena|upper body|brust|oberkorper/,'top'],[/addom|core|bauch/,'core'],[/bracci|arms|arme\b/,'arms'],[/full body|total body|corpo intero|ganzkorper/,'whole'],[/cardio|resistenza|endurance|ausdauer/,'end']],
+ path:[[/donna|donne|ragazz[ae]|women|woman|frauen/,'women'],[/\buom[oi]\b|\bmen\b|manner/,'men'],[/per tutti|tutt[ei] le schede|all plans|alle plane/,'both']]
+ };
+ for(const [k,pairs] of Object.entries(fields)){const v=choice(pairs);if(v!=null)set[k]=v}
+ if(method)set.method=method;
+ const explicit=Object.keys(set).length;
+ if(!kind&&!explicit&&previous&&freshTopics131.includes(previous)&&has(/come (?:faccio|si fa)|non (?:capisco|trovo)|passo successivo|e poi|dove clicco|what next|wie weiter/))return helper131(t('q'+previous),previous,'',memory);
+ if(!kind&&!explicit&&!has(/programmi pront|che scheda|cosa (?:posso )?allenare|cosa faccio oggi|quali schede|vorrei allenarmi|scheda per|schede per|non so cosa fare|senza (?:un[a ]+)?sched|non ho (?:un[a ]+)?sched|schede pronte|filtri|livelli|pront[ei] per|ready plans|choose a plan|fertige plane|vorschlage/))return;
+ if(!kind)kind='Pick131';
+ const more=previous==='Pick131'&&kind==='Pick131'&&!topic&&has(/^(?:e |anche |invece |solo |con |und |mit |and |with |senza |ohne |without )/);
+ const f=Object.assign({},opt,more?memory:{},set);
+ 
+ const hits=sort131(filter131(f),f.path);
+ const tags=[f.level!=null?T131(levels131[f.level]):'',f.path!=='both'?T131(f.path):'',f.place&&T131(f.place),f.min?'≤ '+f.min+' min':'',f.kit&&T131(f.kit),f.focus&&T131(f.focus),f.method&&T131(f.method)].filter(Boolean);
+ const base=kind==='Pick131'?(explicit?'':t('a'+kind)):t('a'+kind)+(method==='x'?' '+T131('xinfo'):'');
+ const names=hits.slice(0,2).map(p=>loc(p.title)).join(' • ');
+ const summary=hits.length?say('results')+': '+hits.length+(names?'\n'+names:''):say('short');
+ const links=btn('answerPlans131',e(hits.length?T131('all131')+' · '+hits.length+' →':T131('gear')+' →'),'primary',JSON.stringify(f));
+ return {id:kind,filters:f,text:(base?base+'\n\n':'')+tags.join(' · ')+'\n'+summary,links,related:method?['Methods131','Clip131']:['Methods131','X131']};
+}
+actions.answerPlans131=value=>{
+ const f=JSON.parse(value);
+ filters131=f;back131='home';libraryY131=0;browse131('home',true)
+};
+
+
 actions.help=()=>{
  const screen=$('.screen.active')?.id;
- const initial=({view13:view.querySelector('#raw13')?['Scan','Mistake','Week']:view.querySelector('#raceType13')?['Gps','History','Backup']:['Week','Edit','Save'],train:['Save','Library','Timer'],plans:['Scan','Edit','Week'],history:['History','Save','Gps'],settings:['Backup','Lang','Profile']})[screen]||['Start','Scan','Save','Gps'];
- let previous='',busy=false;
+ const initial=({view13:view.querySelector('#raw13')?['Scan','Mistake','Week']:view.querySelector('#raceType13')?['Gps','History','Backup']:['Pick131','Clip131','Methods131','Week','Edit'],train:['Save','Clip131','Methods131','Timer','Library'],plans:['Pick131','Scan','Edit','Week'],history:['History','Save','Gps'],settings:['Backup','Lang','Profile']})[screen]||['Pick131','Methods131','Clip131','X131','Start','Scan','Gps'];
+ let previous='',busy=false,memory131=null;
  modal13(t('ask13'),`<div class="support13">${info13(t('talkLocal'))}<div id="chat13" role="log" aria-live="polite"></div><form id="form13"><input id="question13" autocomplete="off" maxlength="280" aria-label="${t('question13')}" placeholder="${t('question13')}"><button class="primary" aria-label="${A(133)}">↑</button></form><div class="row between">${btn('topics',t('moreHelp'),'text-btn')}${btn('clear',t('clearHelp'),'text-btn')}</div></div>`);
  const log=$('#chat13'),q=$('#question13');
  const suggest=topics=>topics.map(k=>btn('prompt13',e(t('q'+k)),'outline',k)).join('');
@@ -1610,10 +2316,16 @@ actions.help=()=>{
    if(log.childElementCount>38)log.firstElementChild.remove();
    log.scrollTop=log.scrollHeight;
  };
- const clear=()=>{previous='';q.value='';log.replaceChildren();add(t('talkIntro'),false,suggest(initial))};
+ const clear=()=>{memory131=null;previous='';q.value='';log.replaceChildren();add(t('talkIntro')+' '+line131(newWords131.next),false,suggest(initial));log.scrollTop=0};
  function reply(msg,topic){
    if(!msg.trim()||busy)return;
    busy=true;q.value='';add(msg,true);
+   const answer131=(!topic&&understand13(msg,previous)==='Off')?null:helper131(msg,topic,previous,memory131);
+   if(answer131){
+    previous=answer131.id;memory131=answer131.filters||null;
+    add(answer131.text,false,answer131.links+suggest(answer131.related));busy=false;return
+   }
+   memory131=null;
    const id=topic||understand13(msg,previous);previous=id;
    let a=helpTopics13[id],answer=id==='Install'?t('ios1')+' '+t('ios2')+' '+t('ios3')+'\n\nAndroid: '+t('android1')+' '+t('android2'):id?t('a'+id):t('unknown13');
    let jump=a&&id!=='Help'?btn(a[0],(typeof a[1]==='number'?A(a[1]):t(a[1]))+' →','primary'):'';
@@ -1622,7 +2334,7 @@ actions.help=()=>{
  }
  $('#form13').onsubmit=ev=>{ev.preventDefault();reply(q.value)};
  actions.prompt13=topic=>reply(t('q'+topic),topic);
- actions.clear=clear;actions.topics=()=>add(t('moreAsk'),false,suggest(Object.keys(helpTopics13).filter(k=>k!=='Help')));
+ actions.clear=clear;actions.topics=()=>add(t('moreAsk'),false,suggest([...freshTopics131,...Object.keys(helpTopics13)].filter(k=>k!=='Help')));
  pop.onclose=()=>{if(!pop.open&&pop.contains(log)){pop.replaceChildren();actions.clear=actions.topics=actions.prompt13=()=>{};previous=''}pop.onclose=null};
  clear()
 };
@@ -1709,7 +2421,7 @@ function cycleLog(){
  const ex=current.find(r=>Number.isSafeInteger(r.cycleKey13));
  return ex?{cycleKey13:ex.cycleKey13,cycleDay13:ex.cycleDay13,cycleWeek13:ex.cycleWeek13}:{};
 }
-return {home,show,cycleLog,inRace:()=>!!race,target,rest,understand13,parse13,actions};
+return {home,show,afterSet131,cycleLog,inRace:()=>!!race,target,rest,understand13,parse13,actions};
 
 
 })();
