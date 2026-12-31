@@ -1,9 +1,9 @@
-// TESAURON 1.2 Beta. Cambiare RELEASE insieme ai suffissi ?v= nell'HTML.
-const RELEASE = '1.2.0';
+// TESAURON 1.3 Beta. Cambiare RELEASE insieme ai suffissi ?v= nell'HTML.
+const RELEASE = '1.3.0';
 const PREFIX = 'tesauron:' + self.registration.scope + ':static-';
 const CACHE = PREFIX + RELEASE;
 const absolute = path => new URL(path, self.registration.scope).href;
-const shell = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg'];
+const shell = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg','./worker.min.js','./tesseract.min.js','./ita.traineddata.gz','./tesseract-core-lstm.wasm.js'];
 const resources = new Map();
 for (const path of shell) {
   const name = absolute(path);
